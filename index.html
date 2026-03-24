@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Programming Notes – 60+ Codes</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090f;
+  --surface: #111120;
+  --surface2: #1a1a2e;
+  --card: #16162a;
+  --border: #2a2a4a;
+  --accent: #7c6aff;
+  --green: #00e5a0;
+  --yellow: #ffd060;
+  --red: #ff5f7e;
+  --blue: #4da6ff;
+  --orange: #ff9a3c;
+  --pink: #ff6ec7;
+  --text: #dde1f0;
+  --dim: #7a7a9a;
+  --code-bg: #0d0d1a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+nav {
+  width: 270px; min-width: 270px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  height: 100vh; position: sticky; top: 0;
+  overflow-y: auto; padding: 24px 0;
+  font-family: 'Syne', sans-serif;
+}
+nav::-webkit-scrollbar { width: 4px; }
+nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.nav-logo {
+  padding: 0 20px 20px;
+  font-size: 1.15rem; font-weight: 800;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--green); }
+.nav-section { padding: 16px 20px 4px; font-size: .68rem; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
+nav a {
+  display: block; padding: 7px 20px;
+  color: var(--dim); text-decoration: none;
+  font-size: .82rem; font-weight: 600;
+  transition: all .2s; border-left: 3px solid transparent;
+}
+nav a:hover { color: var(--text); background: var(--surface2); border-left-color: var(--accent); }
+
+/* ── MAIN ── */
+main { flex: 1; padding: 48px 56px; max-width: 1100px; }
+
+h1.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.6rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--green));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+.subtitle { color: var(--dim); font-size: .95rem; margin-bottom: 48px; }
+
+/* ── SECTION HEADING ── */
+.section {
+  margin-bottom: 56px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem; font-weight: 800;
+  color: var(--text);
+  padding: 14px 20px;
+  background: var(--surface2);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-title .num {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: .85rem;
+}
+
+/* ── CODE CARD ── */
+.code-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.code-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 18px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.code-title {
+  font-family: 'Syne', sans-serif;
+  font-size: .9rem; font-weight: 700;
+  color: var(--text);
+}
+.code-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.badge-basic  { background: #1a2a1a; color: var(--green); border: 1px solid var(--green); }
+.badge-inter  { background: #1a1a2a; color: var(--blue); border: 1px solid var(--blue); }
+.badge-adv    { background: #2a1a1a; color: var(--red); border: 1px solid var(--red); }
+.badge-gui    { background: #2a1a2a; color: var(--pink); border: 1px solid var(--pink); }
+.badge-proj   { background: #2a1a0a; color: var(--orange); border: 1px solid var(--orange); }
+
+pre {
+  background: var(--code-bg);
+  padding: 20px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  line-height: 1.75;
+  overflow-x: auto;
+  color: #abb2bf;
+  border: none;
+}
+/* Basic syntax coloring via spans */
+.kw  { color: #c678dd; }
+.cl  { color: #e5c07b; }
+.fn  { color: #61afef; }
+.st  { color: #98c379; }
+.cm  { color: #5c6370; font-style: italic; }
+.nu  { color: #d19a66; }
+.an  { color: #e06c75; }
+
+.output-box {
+  background: #050d18;
+  border-top: 1px solid var(--border);
+  padding: 14px 24px;
+}
+.output-label {
+  font-family: 'Syne', sans-serif;
+  font-size: .7rem; font-weight: 700;
+  color: var(--green); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.output-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  color: var(--green);
+  white-space: pre;
+  line-height: 1.6;
+}
+
+/* ── NOTE BOX ── */
+.note {
+  background: #1a1600;
+  border: 1px solid #4a3800;
+  border-left: 4px solid var(--yellow);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: .85rem;
+  color: #e8d080;
+  margin-bottom: 20px;
+}
+.note strong { color: var(--yellow); }
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: .82rem; }
+th {
+  background: var(--surface2); color: var(--accent);
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  padding: 10px 14px; text-align: left;
+  border-bottom: 2px solid var(--accent);
+}
+td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+tr:hover td { background: var(--surface2); }
+
+/* ── PRINT ── */
+@media print {
+  nav { display: none; }
+  main { padding: 20px; max-width: 100%; }
+  .code-card { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav>
+  <div class="nav-logo">Java<span>Notes</span> 2024</div>
+
+  <div class="nav-section">Fundamentals</div>
+  <a href="#s1">1. Input &amp; Output</a>
+  <a href="#s2">2. Control Statements</a>
+  <a href="#s3">3. Iteration / Loops</a>
+
+  <div class="nav-section">Core Java</div>
+  <a href="#s4">4. String Methods &amp; Formatting</a>
+  <a href="#s5">5. Collections</a>
+  <a href="#s6">6. Exception Handling</a>
+  <a href="#s7">7. Threading</a>
+
+  <div class="nav-section">Advanced</div>
+  <a href="#s8">8. GUI – AWT</a>
+  <a href="#s9">9. GUI – Swing</a>
+  <a href="#s10">10. GUI – JavaFX</a>
+  <a href="#s11">11. JDBC</a>
+  <a href="#s12">12. Socket &amp; API</a>
+  <a href="#s13">13. File I/O</a>
+
+  <div class="nav-section">Projects</div>
+  <a href="#s14">14. Snake Game</a>
+  <a href="#s15">15. Flappy Bird</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <h1 class="page-title">Java Programming Notes</h1>
+  <p class="subtitle">60+ Exam-Ready Code Examples · With Outputs · Simple &amp; Logical</p>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1 — INPUT & OUTPUT
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s1">
+    <div class="section-title"><span class="num">01</span> Input &amp; Output</div>
+
+    <!-- Code 1 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 1 — Basic Output (println, print, printf)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">BasicOutput</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        System.out.<span class="fn">println</span>(<span class="st">"Hello World"</span>);         <span class="cm">// newline after</span>
+        System.out.<span class="fn">print</span>(<span class="st">"Java "</span>);                 <span class="cm">// no newline</span>
+        System.out.<span class="fn">print</span>(<span class="st">"is fun\n"</span>);
+        System.out.<span class="fn">printf</span>(<span class="st">"Pi = %.2f\n"</span>, <span class="nu">3.14159</span>); <span class="cm">// formatted</span>
+        System.out.<span class="fn">printf</span>(<span class="st">"%-10s %5d\n"</span>, <span class="st">"Age:"</span>, <span class="nu">20</span>); <span class="cm">// left-align, width</span>
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Hello World
+Java is fun
+Pi = 3.14
+Age:           20</div>
+      </div>
+    </div>
+
+    <!-- Code 2 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 2 — Scanner Input (all types)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">import</span> java.util.Scanner;
+
+<span class="kw">public class</span> <span class="cl">ScannerInput</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Scanner sc = <span class="kw">new</span> <span class="cl">Scanner</span>(System.in);
+
+        System.out.<span class="fn">print</span>(<span class="st">"Enter name: "</span>);
+        String name = sc.<span class="fn">nextLine</span>();   <span class="cm">// reads full line</span>
+
+        System.out.<span class="fn">print</span>(<span class="st">"Enter age: "</span>);
+        <span class="kw">int</span> age = sc.<span class="fn">nextInt</span>();
+
+        System.out.<span class="fn">print</span>(<span class="st">"Enter marks: "</span>);
+        <span class="kw">double</span> marks = sc.<span class="fn">nextDouble</span>();
+
+        System.out.<span class="fn">println</span>(<span class="st">"Name: "</span> + name);
+        System.out.<span class="fn">printf</span>(<span class="st">"Age=%d, Marks=%.1f\n"</span>, age, marks);
+        sc.<span class="fn">close</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output (sample input: Ravi, 20, 95.5)</div>
+        <div class="output-text">Name: Ravi
+Age=20, Marks=95.5</div>
+      </div>
+    </div>
+
+    <!-- Code 3 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 3 — BufferedReader Input</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">BufferedInput</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> IOException {
+        BufferedReader br = <span class="kw">new</span> <span class="cl">BufferedReader</span>(<span class="kw">new</span> <span class="cl">InputStreamReader</span>(System.in));
+        System.out.<span class="fn">print</span>(<span class="st">"Enter a number: "</span>);
+        <span class="kw">int</span> n = Integer.<span class="fn">parseInt</span>(br.<span class="fn">readLine</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Square = "</span> + (n * n));
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output (input: 7)</div>
+        <div class="output-text">Square = 49</div>
+      </div>
+    </div>
+
+    <!-- Code 4 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 4 — Command Line Arguments</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">CmdArgs</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        System.out.<span class="fn">println</span>(<span class="st">"Total args: "</span> + args.length);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; args.length; i++) {
+            System.out.<span class="fn">println</span>(<span class="st">"Arg["</span> + i + <span class="st">"] = "</span> + args[i]);
+        }
+    }
+}
+<span class="cm">// Run: java CmdArgs Hello 42 Java</span></pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Total args: 3
+Arg[0] = Hello
+Arg[1] = 42
+Arg[2] = Java</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2 — CONTROL STATEMENTS
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s2">
+    <div class="section-title"><span class="num">02</span> Control Statements</div>
+
+    <!-- Code 5 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 5 — if / else if / else (Grade System)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">GradeSystem</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> marks = <span class="nu">75</span>;
+        <span class="kw">if</span> (marks &gt;= <span class="nu">90</span>)       System.out.<span class="fn">println</span>(<span class="st">"Grade: A+"</span>);
+        <span class="kw">else if</span> (marks &gt;= <span class="nu">75</span>) System.out.<span class="fn">println</span>(<span class="st">"Grade: A"</span>);
+        <span class="kw">else if</span> (marks &gt;= <span class="nu">60</span>) System.out.<span class="fn">println</span>(<span class="st">"Grade: B"</span>);
+        <span class="kw">else if</span> (marks &gt;= <span class="nu">50</span>) System.out.<span class="fn">println</span>(<span class="st">"Grade: C"</span>);
+        <span class="kw">else</span>                   System.out.<span class="fn">println</span>(<span class="st">"Grade: F"</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Grade: A</div>
+      </div>
+    </div>
+
+    <!-- Code 6 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 6 — switch Statement (Day Name)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">DaySwitch</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> day = <span class="nu">3</span>;
+        <span class="kw">switch</span> (day) {
+            <span class="kw">case</span> <span class="nu">1</span>: System.out.<span class="fn">println</span>(<span class="st">"Monday"</span>);    <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="nu">2</span>: System.out.<span class="fn">println</span>(<span class="st">"Tuesday"</span>);   <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="nu">3</span>: System.out.<span class="fn">println</span>(<span class="st">"Wednesday"</span>);  <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="nu">4</span>: System.out.<span class="fn">println</span>(<span class="st">"Thursday"</span>);  <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="nu">5</span>: System.out.<span class="fn">println</span>(<span class="st">"Friday"</span>);    <span class="kw">break</span>;
+            <span class="kw">default</span>: System.out.<span class="fn">println</span>(<span class="st">"Weekend"</span>);
+        }
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Wednesday</div>
+      </div>
+    </div>
+
+    <!-- Code 7 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 7 — Ternary Operator + Nested if</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">TernaryDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> a = <span class="nu">10</span>, b = <span class="nu">20</span>;
+
+        <span class="cm">// Ternary</span>
+        String result = (a &gt; b) ? <span class="st">"a is bigger"</span> : <span class="st">"b is bigger"</span>;
+        System.out.<span class="fn">println</span>(result);
+
+        <span class="cm">// Nested if — find largest of 3</span>
+        <span class="kw">int</span> c = <span class="nu">15</span>;
+        <span class="kw">int</span> max = (a &gt; b) ? ((a &gt; c) ? a : c) : ((b &gt; c) ? b : c);
+        System.out.<span class="fn">println</span>(<span class="st">"Max = "</span> + max);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">b is bigger
+Max = 20</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3 — ITERATION
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s3">
+    <div class="section-title"><span class="num">03</span> Iteration / Loops</div>
+
+    <!-- Code 8 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 8 — for / while / do-while</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">LoopDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// for loop</span>
+        System.out.<span class="fn">print</span>(<span class="st">"for:  "</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= <span class="nu">5</span>; i++) System.out.<span class="fn">print</span>(i + <span class="st">" "</span>);
+
+        <span class="cm">// while loop</span>
+        System.out.<span class="fn">print</span>(<span class="st">"\nwhile:</span> ");
+        <span class="kw">int</span> i = <span class="nu">1</span>;
+        <span class="kw">while</span> (i &lt;= <span class="nu">5</span>) { System.out.<span class="fn">print</span>(i++ + <span class="st">" "</span>); }
+
+        <span class="cm">// do-while (runs at least once)</span>
+        System.out.<span class="fn">print</span>(<span class="st">"\ndo:   "</span>);
+        <span class="kw">int</span> j = <span class="nu">1</span>;
+        <span class="kw">do</span> { System.out.<span class="fn">print</span>(j++ + <span class="st">" "</span>); } <span class="kw">while</span> (j &lt;= <span class="nu">5</span>);
+        System.out.<span class="fn">println</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">for:  1 2 3 4 5
+while: 1 2 3 4 5
+do:   1 2 3 4 5</div>
+      </div>
+    </div>
+
+    <!-- Code 9 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 9 — Multiplication Table + break/continue</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">LoopExtras</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// Multiplication table of 5</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Table of 5:"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= <span class="nu">10</span>; i++)
+            System.out.<span class="fn">println</span>(<span class="st">"5 x "</span> + i + <span class="st">" = "</span> + (<span class="nu">5</span> * i));
+
+        <span class="cm">// break: stop at 6</span>
+        System.out.<span class="fn">print</span>(<span class="st">"\nbreak at 6: "</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= <span class="nu">10</span>; i++) {
+            <span class="kw">if</span> (i == <span class="nu">6</span>) <span class="kw">break</span>;
+            System.out.<span class="fn">print</span>(i + <span class="st">" "</span>);
+        }
+
+        <span class="cm">// continue: skip evens</span>
+        System.out.<span class="fn">print</span>(<span class="st">"\nOdd only:   "</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= <span class="nu">10</span>; i++) {
+            <span class="kw">if</span> (i % <span class="nu">2</span> == <span class="nu">0</span>) <span class="kw">continue</span>;
+            System.out.<span class="fn">print</span>(i + <span class="st">" "</span>);
+        }
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Table of 5:
+5 x 1 = 5  ...  5 x 10 = 50
+
+break at 6: 1 2 3 4 5
+Odd only:   1 3 5 7 9</div>
+      </div>
+    </div>
+
+    <!-- Code 10 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 10 — Star Pattern (Nested Loop)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">StarPattern</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> n = <span class="nu">5</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= n; i++) {
+            <span class="kw">for</span> (<span class="kw">int</span> j = <span class="nu">1</span>; j &lt;= i; j++)
+                System.out.<span class="fn">print</span>(<span class="st">"* "</span>);
+            System.out.<span class="fn">println</span>();
+        }
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">*
+* *
+* * *
+* * * *
+* * * * *</div>
+      </div>
+    </div>
+
+    <!-- Code 11 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 11 — Enhanced for-each (Array)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">ForEachDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] nums = {<span class="nu">10</span>, <span class="nu">20</span>, <span class="nu">30</span>, <span class="nu">40</span>, <span class="nu">50</span>};
+        <span class="kw">int</span> sum = <span class="nu">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> n : nums) {
+            sum += n;
+            System.out.<span class="fn">print</span>(n + <span class="st">" "</span>);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"\nSum = "</span> + sum);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">10 20 30 40 50
+Sum = 150</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 4 — STRING METHODS & FORMATTING
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s4">
+    <div class="section-title"><span class="num">04</span> String Methods &amp; Formatting</div>
+
+    <table>
+      <tr><th>Method</th><th>Signature</th><th>Description</th></tr>
+      <tr><td>length()</td><td>int length()</td><td>Returns string length</td></tr>
+      <tr><td>charAt()</td><td>char charAt(int i)</td><td>Character at index</td></tr>
+      <tr><td>substring()</td><td>String substring(int start, int end)</td><td>Extract part</td></tr>
+      <tr><td>toUpperCase()</td><td>String toUpperCase()</td><td>All caps</td></tr>
+      <tr><td>toLowerCase()</td><td>String toLowerCase()</td><td>All lower</td></tr>
+      <tr><td>trim()</td><td>String trim()</td><td>Remove spaces</td></tr>
+      <tr><td>replace()</td><td>String replace(char old, char new)</td><td>Replace chars</td></tr>
+      <tr><td>contains()</td><td>boolean contains(String s)</td><td>Check substring</td></tr>
+      <tr><td>split()</td><td>String[] split(String regex)</td><td>Split to array</td></tr>
+      <tr><td>indexOf()</td><td>int indexOf(String s)</td><td>Find position</td></tr>
+      <tr><td>equals()</td><td>boolean equals(Object o)</td><td>Compare content</td></tr>
+      <tr><td>compareTo()</td><td>int compareTo(String s)</td><td>Lexicographic compare</td></tr>
+      <tr><td>startsWith()</td><td>boolean startsWith(String s)</td><td>Check prefix</td></tr>
+      <tr><td>endsWith()</td><td>boolean endsWith(String s)</td><td>Check suffix</td></tr>
+      <tr><td>isEmpty()</td><td>boolean isEmpty()</td><td>Check empty</td></tr>
+      <tr><td>format()</td><td>String format(String fmt, Object...)</td><td>Printf style</td></tr>
+    </table>
+
+    <!-- Code 12 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 12 — String Methods Demo</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">StringMethods</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        String s = <span class="st">"  Hello Java World  "</span>;
+        String t = s.<span class="fn">trim</span>();
+
+        System.out.<span class="fn">println</span>(t.<span class="fn">length</span>());             <span class="cm">// 16</span>
+        System.out.<span class="fn">println</span>(t.<span class="fn">toUpperCase</span>());        <span class="cm">// HELLO JAVA WORLD</span>
+        System.out.<span class="fn">println</span>(t.<span class="fn">charAt</span>(<span class="nu">6</span>));            <span class="cm">// J</span>
+        System.out.<span class="fn">println</span>(t.<span class="fn">substring</span>(<span class="nu">6</span>, <span class="nu">10</span>));    <span class="cm">// Java</span>
+        System.out.<span class="fn">println</span>(t.<span class="fn">replace</span>(<span class="st">"Java"</span>, <span class="st">"JS"</span>)); <span class="cm">// Hello JS World</span>
+        System.out.<span class="fn">println</span>(t.<span class="fn">contains</span>(<span class="st">"World"</span>));  <span class="cm">// true</span>
+        System.out.<span class="fn">println</span>(t.<span class="fn">indexOf</span>(<span class="st">"Java"</span>));    <span class="cm">// 6</span>
+        System.out.<span class="fn">println</span>(t.<span class="fn">startsWith</span>(<span class="st">"Hello"</span>)); <span class="cm">// true</span>
+
+        String[] parts = t.<span class="fn">split</span>(<span class="st">" "</span>);
+        <span class="kw">for</span> (String p : parts) System.out.<span class="fn">print</span>(p + <span class="st">"|"</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">16
+HELLO JAVA WORLD
+J
+Java
+Hello JS World
+true
+6
+true
+Hello|Java|World|</div>
+      </div>
+    </div>
+
+    <!-- Code 13 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 13 — String.format() &amp; printf Patterns</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">StringFormat</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// String.format() — returns formatted string</span>
+        String s1 = String.<span class="fn">format</span>(<span class="st">"Name: %-10s Age: %3d"</span>, <span class="st">"Ravi"</span>, <span class="nu">20</span>);
+        String s2 = String.<span class="fn">format</span>(<span class="st">"Pi = %.4f"</span>, Math.PI);
+        String s3 = String.<span class="fn">format</span>(<span class="st">"Hex: %X, Oct: %o"</span>, <span class="nu">255</span>, <span class="nu">255</span>);
+        String s4 = String.<span class="fn">format</span>(<span class="st">"%10.2f"</span>, <span class="nu">1234.5</span>);    <span class="cm">// right-align</span>
+
+        System.out.<span class="fn">println</span>(s1);
+        System.out.<span class="fn">println</span>(s2);
+        System.out.<span class="fn">println</span>(s3);
+        System.out.<span class="fn">println</span>(s4);
+
+        <span class="cm">// printf does same but prints directly</span>
+        System.out.<span class="fn">printf</span>(<span class="st">"%-5s: %7.2f%n"</span>, <span class="st">"Total"</span>, <span class="nu">9876.54</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Name: Ravi       Age:  20
+Pi = 3.1416
+Hex: FF, Oct: 377
+   1234.50
+Total:  9876.54</div>
+      </div>
+    </div>
+
+    <!-- Code 14 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 14 — StringBuilder (mutable string)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">StringBuilderDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        StringBuilder sb = <span class="kw">new</span> <span class="cl">StringBuilder</span>(<span class="st">"Hello"</span>);
+        sb.<span class="fn">append</span>(<span class="st">" Java"</span>);        <span class="cm">// Hello Java</span>
+        sb.<span class="fn">insert</span>(<span class="nu">5</span>, <span class="st">" World"</span>);    <span class="cm">// Hello World Java</span>
+        sb.<span class="fn">delete</span>(<span class="nu">5</span>, <span class="nu">11</span>);          <span class="cm">// Hello Java</span>
+        sb.<span class="fn">reverse</span>();              <span class="cm">// avaJ olleH</span>
+        System.out.<span class="fn">println</span>(sb);
+
+        StringBuilder sb2 = <span class="kw">new</span> <span class="cl">StringBuilder</span>(<span class="st">"Hello"</span>);
+        sb2.<span class="fn">replace</span>(<span class="nu">1</span>, <span class="nu">3</span>, <span class="st">"XY"</span>);
+        System.out.<span class="fn">println</span>(sb2); <span class="cm">// HXYlo</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Length: "</span> + sb2.<span class="fn">length</span>());
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">avaJ olleH
+HXYlo
+Length: 5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 5 — COLLECTIONS
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s5">
+    <div class="section-title"><span class="num">05</span> Collections</div>
+
+    <div class="note"><strong>📌 Key Collections:</strong> ArrayList (dynamic array), LinkedList (doubly-linked), HashMap (key-value), HashSet (unique), Stack, Queue, TreeMap (sorted keys)</div>
+
+    <!-- Code 15 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 15 — ArrayList (add, remove, iterate)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cl">ArrayListDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        ArrayList&lt;String&gt; list = <span class="kw">new</span> ArrayList&lt;&gt;();
+        list.<span class="fn">add</span>(<span class="st">"Apple"</span>);
+        list.<span class="fn">add</span>(<span class="st">"Banana"</span>);
+        list.<span class="fn">add</span>(<span class="st">"Cherry"</span>);
+        list.<span class="fn">add</span>(<span class="nu">1</span>, <span class="st">"Avocado"</span>);   <span class="cm">// insert at index 1</span>
+        list.<span class="fn">remove</span>(<span class="st">"Banana"</span>);    <span class="cm">// remove by value</span>
+
+        System.out.<span class="fn">println</span>(<span class="st">"Size: "</span> + list.<span class="fn">size</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Index 1: "</span> + list.<span class="fn">get</span>(<span class="nu">1</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"Contains Cherry: "</span> + list.<span class="fn">contains</span>(<span class="st">"Cherry"</span>));
+
+        <span class="cm">// for-each</span>
+        <span class="kw">for</span> (String s : list) System.out.<span class="fn">println</span>(s);
+
+        Collections.<span class="fn">sort</span>(list);
+        System.out.<span class="fn">println</span>(<span class="st">"Sorted: "</span> + list);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Size: 3
+Index 1: Cherry
+Contains Cherry: true
+Apple
+Avocado
+Cherry
+Sorted: [Apple, Avocado, Cherry]</div>
+      </div>
+    </div>
+
+    <!-- Code 16 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 16 — HashMap (put, get, iterate)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cl">HashMapDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        HashMap&lt;String, Integer&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
+        map.<span class="fn">put</span>(<span class="st">"Ravi"</span>, <span class="nu">95</span>);
+        map.<span class="fn">put</span>(<span class="st">"Sita"</span>, <span class="nu">88</span>);
+        map.<span class="fn">put</span>(<span class="st">"Ajay"</span>, <span class="nu">76</span>);
+        map.<span class="fn">put</span>(<span class="st">"Ravi"</span>, <span class="nu">99</span>);  <span class="cm">// update existing key</span>
+
+        System.out.<span class="fn">println</span>(<span class="st">"Ravi: "</span> + map.<span class="fn">get</span>(<span class="st">"Ravi"</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"Has Sita: "</span> + map.<span class="fn">containsKey</span>(<span class="st">"Sita"</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"Size: "</span> + map.<span class="fn">size</span>());
+
+        <span class="cm">// Iterate using entrySet</span>
+        <span class="kw">for</span> (Map.Entry&lt;String, Integer&gt; e : map.<span class="fn">entrySet</span>())
+            System.out.<span class="fn">println</span>(e.<span class="fn">getKey</span>() + <span class="st">" → "</span> + e.<span class="fn">getValue</span>());
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Ravi: 99
+Has Sita: true
+Size: 3
+Ravi → 99
+Sita → 88
+Ajay → 76</div>
+      </div>
+    </div>
+
+    <!-- Code 17 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 17 — HashSet, LinkedList, Stack</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cl">CollectionsMore</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// HashSet — no duplicates</span>
+        HashSet&lt;Integer&gt; set = <span class="kw">new</span> HashSet&lt;&gt;(Arrays.<span class="fn">asList</span>(<span class="nu">1</span>,<span class="nu">2</span>,<span class="nu">3</span>,<span class="nu">2</span>,<span class="nu">1</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"Set: "</span> + set);   <span class="cm">// {1, 2, 3}</span>
+
+        <span class="cm">// Stack — LIFO</span>
+        Stack&lt;String&gt; stack = <span class="kw">new</span> Stack&lt;&gt;();
+        stack.<span class="fn">push</span>(<span class="st">"A"</span>); stack.<span class="fn">push</span>(<span class="st">"B"</span>); stack.<span class="fn">push</span>(<span class="st">"C"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Pop: "</span> + stack.<span class="fn">pop</span>());   <span class="cm">// C</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Peek: "</span> + stack.<span class="fn">peek</span>()); <span class="cm">// B</span>
+
+        <span class="cm">// LinkedList as Queue — FIFO</span>
+        LinkedList&lt;String&gt; queue = <span class="kw">new</span> LinkedList&lt;&gt;();
+        queue.<span class="fn">offer</span>(<span class="st">"First"</span>); queue.<span class="fn">offer</span>(<span class="st">"Second"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Poll: "</span> + queue.<span class="fn">poll</span>()); <span class="cm">// First</span>
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Set: [1, 2, 3]
+Pop: C
+Peek: B
+Poll: First</div>
+      </div>
+    </div>
+
+    <!-- Code 18 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 18 — TreeMap (sorted) &amp; Collections Utility</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cl">TreeMapDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// TreeMap — sorted by key</span>
+        TreeMap&lt;String, Integer&gt; tm = <span class="kw">new</span> TreeMap&lt;&gt;();
+        tm.<span class="fn">put</span>(<span class="st">"Mango"</span>, <span class="nu">3</span>); tm.<span class="fn">put</span>(<span class="st">"Apple"</span>, <span class="nu">5</span>); tm.<span class="fn">put</span>(<span class="st">"Banana"</span>, <span class="nu">2</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Sorted: "</span> + tm);
+        System.out.<span class="fn">println</span>(<span class="st">"First: "</span> + tm.<span class="fn">firstKey</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Last: "</span> + tm.<span class="fn">lastKey</span>());
+
+        <span class="cm">// Collections utility</span>
+        List&lt;Integer&gt; nums = <span class="kw">new</span> ArrayList&lt;&gt;(Arrays.<span class="fn">asList</span>(<span class="nu">5</span>,<span class="nu">3</span>,<span class="nu">8</span>,<span class="nu">1</span>,<span class="nu">9</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"Max: "</span> + Collections.<span class="fn">max</span>(nums));
+        System.out.<span class="fn">println</span>(<span class="st">"Min: "</span> + Collections.<span class="fn">min</span>(nums));
+        Collections.<span class="fn">sort</span>(nums);
+        System.out.<span class="fn">println</span>(<span class="st">"Sorted: "</span> + nums);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Sorted: {Apple=5, Banana=2, Mango=3}
+First: Apple
+Last: Mango
+Max: 9
+Min: 1
+Sorted: [1, 3, 5, 8, 9]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 6 — EXCEPTION HANDLING
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s6">
+    <div class="section-title"><span class="num">06</span> Exception Handling</div>
+
+    <div class="note">
+      <strong>Simple Explanation:</strong><br>
+      Think of exception handling like a safety net. Your program tries something risky.
+      If it fails, the catch block catches the error. finally always runs (cleanup).
+      You can also create your own custom exceptions.
+    </div>
+
+    <!-- Code 19 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 19 — try / catch / finally basics</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">TryCatch</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">try</span> {
+            <span class="kw">int</span> a = <span class="nu">10</span>, b = <span class="nu">0</span>;
+            <span class="kw">int</span> result = a / b;        <span class="cm">// ArithmeticException</span>
+            System.out.<span class="fn">println</span>(result);
+        } <span class="kw">catch</span> (ArithmeticException e) {
+            System.out.<span class="fn">println</span>(<span class="st">"Error: "</span> + e.<span class="fn">getMessage</span>());
+        } <span class="kw">finally</span> {
+            System.out.<span class="fn">println</span>(<span class="st">"Finally always runs!"</span>);
+        }
+
+        <span class="cm">// Array out of bounds</span>
+        <span class="kw">try</span> {
+            <span class="kw">int</span>[] arr = {<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>};
+            System.out.<span class="fn">println</span>(arr[<span class="nu">10</span>]); <span class="cm">// exception!</span>
+        } <span class="kw">catch</span> (ArrayIndexOutOfBoundsException e) {
+            System.out.<span class="fn">println</span>(<span class="st">"Array error: index too large"</span>);
+        }
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Error: / by zero
+Finally always runs!
+Array error: index too large</div>
+      </div>
+    </div>
+
+    <!-- Code 20 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 20 — Multiple catch + multi-catch (|)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">MultiCatch</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        String[] data = {<span class="st">"10"</span>, <span class="st">"abc"</span>, <span class="kw">null</span>};
+
+        <span class="kw">for</span> (String s : data) {
+            <span class="kw">try</span> {
+                <span class="kw">int</span> n = Integer.<span class="fn">parseInt</span>(s); <span class="cm">// fails on "abc" and null</span>
+                System.out.<span class="fn">println</span>(<span class="st">"Parsed: "</span> + n);
+            } <span class="kw">catch</span> (NumberFormatException | NullPointerException e) {
+                System.out.<span class="fn">println</span>(<span class="st">"Bad input: "</span> + s + <span class="st">" → "</span> + e.<span class="fn">getClass</span>().<span class="fn">getSimpleName</span>());
+            }
+        }
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Parsed: 10
+Bad input: abc → NumberFormatException
+Bad input: null → NullPointerException</div>
+      </div>
+    </div>
+
+    <!-- Code 21 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 21 — Custom Exception + throw/throws</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="cm">// Step 1: Create custom exception</span>
+<span class="kw">class</span> <span class="cl">AgeException</span> <span class="kw">extends</span> <span class="cl">Exception</span> {
+    <span class="fn">AgeException</span>(String msg) { <span class="kw">super</span>(msg); }
+}
+
+<span class="kw">public class</span> <span class="cl">CustomException</span> {
+    <span class="cm">// Step 2: Method declares it throws</span>
+    <span class="kw">static void</span> <span class="fn">checkAge</span>(<span class="kw">int</span> age) <span class="kw">throws</span> AgeException {
+        <span class="kw">if</span> (age &lt; <span class="nu">18</span>)
+            <span class="kw">throw new</span> <span class="cl">AgeException</span>(<span class="st">"Age "</span> + age + <span class="st">" is too young!"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Age "</span> + age + <span class="st">" is valid."</span>);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">try</span> {
+            <span class="fn">checkAge</span>(<span class="nu">20</span>);  <span class="cm">// OK</span>
+            <span class="fn">checkAge</span>(<span class="nu">15</span>);  <span class="cm">// throws</span>
+        } <span class="kw">catch</span> (AgeException e) {
+            System.out.<span class="fn">println</span>(<span class="st">"Caught: "</span> + e.<span class="fn">getMessage</span>());
+        }
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Age 20 is valid.
+Caught: Age 15 is too young!</div>
+      </div>
+    </div>
+
+    <!-- Code 22 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 22 — try-with-resources (auto-close)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">TryWithResources</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// File auto-closes — no need to call close() manually</span>
+        <span class="kw">try</span> (BufferedReader br = <span class="kw">new</span> <span class="cl">BufferedReader</span>(<span class="kw">new</span> <span class="cl">FileReader</span>(<span class="st">"test.txt"</span>))) {
+            String line;
+            <span class="kw">while</span> ((line = br.<span class="fn">readLine</span>()) != <span class="kw">null</span>)
+                System.out.<span class="fn">println</span>(line);
+        } <span class="kw">catch</span> (IOException e) {
+            System.out.<span class="fn">println</span>(<span class="st">"File not found: "</span> + e.<span class="fn">getMessage</span>());
+        }
+        <span class="cm">// br is automatically closed here ✓</span>
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output (if test.txt missing)</div>
+        <div class="output-text">File not found: test.txt (No such file or directory)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 7 — THREADING
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s7">
+    <div class="section-title"><span class="num">07</span> Threading (Exception Handling + Threads)</div>
+
+    <div class="note">
+      <strong>🧵 Think of it this way:</strong> A thread is like a worker. Normally Java has 1 worker doing tasks one-by-one. 
+      Threading lets you have many workers doing tasks at the same time (parallel).
+      <br><br>
+      <strong>Two ways to create thread:</strong> 1) Extend Thread class &nbsp;|&nbsp; 2) Implement Runnable interface
+    </div>
+
+    <!-- Code 23 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 23 — Thread by extending Thread class</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">class</span> <span class="cl">MyThread</span> <span class="kw">extends</span> <span class="cl">Thread</span> {
+    String name;
+    <span class="fn">MyThread</span>(String n) { name = n; }
+
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">run</span>() {      <span class="cm">// this is what the thread does</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= <span class="nu">3</span>; i++) {
+            System.out.<span class="fn">println</span>(name + <span class="st">" → step "</span> + i);
+            <span class="kw">try</span> { Thread.<span class="fn">sleep</span>(<span class="nu">500</span>); } <span class="cm">// pause 500ms</span>
+            <span class="kw">catch</span> (InterruptedException e) { e.<span class="fn">printStackTrace</span>(); }
+        }
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">ThreadDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        MyThread t1 = <span class="kw">new</span> <span class="cl">MyThread</span>(<span class="st">"Worker-A"</span>);
+        MyThread t2 = <span class="kw">new</span> <span class="cl">MyThread</span>(<span class="st">"Worker-B"</span>);
+        t1.<span class="fn">start</span>();  <span class="cm">// starts thread (calls run() internally)</span>
+        t2.<span class="fn">start</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output (order may vary — both run simultaneously)</div>
+        <div class="output-text">Worker-A → step 1
+Worker-B → step 1
+Worker-A → step 2
+Worker-B → step 2
+Worker-A → step 3
+Worker-B → step 3</div>
+      </div>
+    </div>
+
+    <!-- Code 24 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 24 — Runnable Interface (preferred way)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">class</span> <span class="cl">Task</span> <span class="kw">implements</span> <span class="cl">Runnable</span> {
+    String taskName;
+    <span class="fn">Task</span>(String n) { taskName = n; }
+
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">run</span>() {
+        System.out.<span class="fn">println</span>(taskName + <span class="st">" started by: "</span> + Thread.<span class="fn">currentThread</span>().<span class="fn">getName</span>());
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">1</span>; i &lt;= <span class="nu">3</span>; i++)
+            System.out.<span class="fn">println</span>(<span class="st">"  "</span> + taskName + <span class="st">" doing step "</span> + i);
+        System.out.<span class="fn">println</span>(taskName + <span class="st">" done."</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">RunnableDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Thread t1 = <span class="kw">new</span> <span class="cl">Thread</span>(<span class="kw">new</span> <span class="cl">Task</span>(<span class="st">"Download"</span>));
+        Thread t2 = <span class="kw">new</span> <span class="cl">Thread</span>(<span class="kw">new</span> <span class="cl">Task</span>(<span class="st">"Upload"</span>));
+        t1.<span class="fn">start</span>();
+        t2.<span class="fn">start</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Download started by: Thread-0
+Upload started by: Thread-1
+  Download doing step 1
+  Upload doing step 1
+  Download doing step 2
+  Upload doing step 2
+...</div>
+      </div>
+    </div>
+
+    <!-- Code 25 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 25 — synchronized (prevent data corruption)</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">class</span> <span class="cl">Counter</span> {
+    <span class="kw">int</span> count = <span class="nu">0</span>;
+
+    <span class="cm">// synchronized = only 1 thread can access at a time</span>
+    <span class="kw">synchronized void</span> <span class="fn">increment</span>() { count++; }
+}
+
+<span class="kw">public class</span> <span class="cl">SyncDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> InterruptedException {
+        Counter c = <span class="kw">new</span> <span class="cl">Counter</span>();
+
+        Thread t1 = <span class="kw">new</span> <span class="cl">Thread</span>(() -> {
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">1000</span>; i++) c.<span class="fn">increment</span>();
+        });
+        Thread t2 = <span class="kw">new</span> <span class="cl">Thread</span>(() -> {
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">1000</span>; i++) c.<span class="fn">increment</span>();
+        });
+
+        t1.<span class="fn">start</span>(); t2.<span class="fn">start</span>();
+        t1.<span class="fn">join</span>();  t2.<span class="fn">join</span>(); <span class="cm">// wait for both to finish</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Final count: "</span> + c.count); <span class="cm">// always 2000</span>
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Final count: 2000</div>
+      </div>
+    </div>
+
+    <!-- Code 26 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 26 — Thread with Exception Handling inside</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">ThreadException</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Thread t = <span class="kw">new</span> <span class="cl">Thread</span>(() -> {
+            <span class="kw">try</span> {
+                System.out.<span class="fn">println</span>(<span class="st">"Thread running..."</span>);
+                <span class="kw">int</span>[] arr = <span class="kw">new int</span>[<span class="nu">3</span>];
+                arr[<span class="nu">10</span>] = <span class="nu">5</span>;  <span class="cm">// causes exception</span>
+            } <span class="kw">catch</span> (ArrayIndexOutOfBoundsException e) {
+                System.out.<span class="fn">println</span>(<span class="st">"Thread caught: "</span> + e.<span class="fn">getMessage</span>());
+            } <span class="kw">finally</span> {
+                System.out.<span class="fn">println</span>(<span class="st">"Thread cleanup done."</span>);
+            }
+        });
+        t.<span class="fn">start</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Main thread continues..."</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Main thread continues...
+Thread running...
+Thread caught: Index 10 out of bounds for length 3
+Thread cleanup done.</div>
+      </div>
+    </div>
+
+    <!-- Code 27 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 27 — Thread Priority &amp; States</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">ThreadPriority</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> InterruptedException {
+        Thread t1 = <span class="kw">new</span> <span class="cl">Thread</span>(() -> System.out.<span class="fn">println</span>(<span class="st">"Low priority"</span>));
+        Thread t2 = <span class="kw">new</span> <span class="cl">Thread</span>(() -> System.out.<span class="fn">println</span>(<span class="st">"High priority"</span>));
+
+        t1.<span class="fn">setPriority</span>(Thread.MIN_PRIORITY); <span class="cm">// 1</span>
+        t2.<span class="fn">setPriority</span>(Thread.MAX_PRIORITY); <span class="cm">// 10</span>
+
+        System.out.<span class="fn">println</span>(<span class="st">"t1 state: "</span> + t1.<span class="fn">getState</span>()); <span class="cm">// NEW</span>
+        t1.<span class="fn">start</span>(); t2.<span class="fn">start</span>();
+        t1.<span class="fn">join</span>(); t2.<span class="fn">join</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"t1 state after: "</span> + t1.<span class="fn">getState</span>()); <span class="cm">// TERMINATED</span>
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">t1 state: NEW
+High priority
+Low priority
+t1 state after: TERMINATED</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 8 — GUI: AWT
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s8">
+    <div class="section-title"><span class="num">08</span> GUI — AWT (Abstract Window Toolkit)</div>
+
+    <div class="note">
+      <strong>AWT</strong> = Java's original GUI. Uses the OS's native components (looks different on Windows vs Mac).
+      Heavy-weight components. Good for basic forms and buttons. Foundation for Swing.
+    </div>
+
+    <!-- Code 28 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 28 — AWT Window with Button &amp; Label</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> java.awt.*;
+<span class="kw">import</span> java.awt.event.*;
+
+<span class="kw">public class</span> <span class="cl">AWTDemo</span> <span class="kw">extends</span> <span class="cl">Frame</span> <span class="kw">implements</span> <span class="cl">ActionListener</span> {
+    Label lbl;
+    Button btn;
+
+    <span class="fn">AWTDemo</span>() {
+        <span class="fn">setTitle</span>(<span class="st">"AWT Demo"</span>);
+        <span class="fn">setSize</span>(<span class="nu">300</span>, <span class="nu">200</span>);
+        <span class="fn">setLayout</span>(<span class="kw">new</span> FlowLayout());
+
+        lbl = <span class="kw">new</span> Label(<span class="st">"Click the button"</span>);
+        btn = <span class="kw">new</span> Button(<span class="st">"Click Me"</span>);
+        btn.<span class="fn">addActionListener</span>(<span class="kw">this</span>);
+
+        <span class="fn">add</span>(lbl); <span class="fn">add</span>(btn);
+        <span class="fn">setVisible</span>(<span class="kw">true</span>);
+
+        <span class="cm">// Close window</span>
+        <span class="fn">addWindowListener</span>(<span class="kw">new</span> WindowAdapter() {
+            <span class="kw">public void</span> <span class="fn">windowClosing</span>(WindowEvent e) { <span class="fn">dispose</span>(); }
+        });
+    }
+
+    <span class="kw">public void</span> <span class="fn">actionPerformed</span>(ActionEvent e) {
+        lbl.<span class="fn">setText</span>(<span class="st">"Button Clicked!"</span>);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) { <span class="kw">new</span> <span class="cl">AWTDemo</span>(); }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Opens a window with "Click the button" label
+After clicking: label changes to "Button Clicked!"</div>
+      </div>
+    </div>
+
+    <!-- Code 29 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 29 — AWT Calculator (TextField + Buttons)</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> java.awt.*;
+<span class="kw">import</span> java.awt.event.*;
+
+<span class="kw">public class</span> <span class="cl">AWTCalc</span> <span class="kw">extends</span> <span class="cl">Frame</span> <span class="kw">implements</span> <span class="cl">ActionListener</span> {
+    TextField t1, t2, result;
+    Button add, sub, mul, div;
+
+    <span class="fn">AWTCalc</span>() {
+        <span class="fn">setTitle</span>(<span class="st">"Calculator"</span>); <span class="fn">setSize</span>(<span class="nu">280</span>, <span class="nu">200</span>);
+        <span class="fn">setLayout</span>(<span class="kw">new</span> FlowLayout());
+
+        <span class="fn">add</span>(<span class="kw">new</span> Label(<span class="st">"Num1"</span>)); t1 = <span class="kw">new</span> TextField(<span class="nu">8</span>); <span class="fn">add</span>(t1);
+        <span class="fn">add</span>(<span class="kw">new</span> Label(<span class="st">"Num2"</span>)); t2 = <span class="kw">new</span> TextField(<span class="nu">8</span>); <span class="fn">add</span>(t2);
+        <span class="fn">add</span>(<span class="kw">new</span> Label(<span class="st">"Result"</span>)); result = <span class="kw">new</span> TextField(<span class="nu">8</span>); <span class="fn">add</span>(result);
+
+        add = <span class="kw">new</span> Button(<span class="st">"+"</span>); sub = <span class="kw">new</span> Button(<span class="st">"-"</span>);
+        mul = <span class="kw">new</span> Button(<span class="st">"*"</span>); div = <span class="kw">new</span> Button(<span class="st">"/"</span>);
+        <span class="kw">for</span> (Button b : <span class="kw">new</span> Button[]{add,sub,mul,div}) {
+            b.<span class="fn">addActionListener</span>(<span class="kw">this</span>); <span class="fn">add</span>(b);
+        }
+        <span class="fn">setVisible</span>(<span class="kw">true</span>);
+        <span class="fn">addWindowListener</span>(<span class="kw">new</span> WindowAdapter() {
+            <span class="kw">public void</span> <span class="fn">windowClosing</span>(WindowEvent e) { <span class="fn">dispose</span>(); }
+        });
+    }
+
+    <span class="kw">public void</span> <span class="fn">actionPerformed</span>(ActionEvent e) {
+        <span class="kw">double</span> a = Double.<span class="fn">parseDouble</span>(t1.<span class="fn">getText</span>());
+        <span class="kw">double</span> b = Double.<span class="fn">parseDouble</span>(t2.<span class="fn">getText</span>());
+        <span class="kw">double</span> r = <span class="nu">0</span>;
+        String cmd = e.<span class="fn">getActionCommand</span>();
+        <span class="kw">if</span> (cmd.<span class="fn">equals</span>(<span class="st">"+"</span>)) r = a + b;
+        <span class="kw">else if</span> (cmd.<span class="fn">equals</span>(<span class="st">"-"</span>)) r = a - b;
+        <span class="kw">else if</span> (cmd.<span class="fn">equals</span>(<span class="st">"*"</span>)) r = a * b;
+        <span class="kw">else if</span> (cmd.<span class="fn">equals</span>(<span class="st">"/"</span>)) r = a / b;
+        result.<span class="fn">setText</span>(String.<span class="fn">valueOf</span>(r));
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) { <span class="kw">new</span> <span class="cl">AWTCalc</span>(); }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Window opens. Enter two numbers, click +/-/×/÷ → Result shown in Result field.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 9 — SWING
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s9">
+    <div class="section-title"><span class="num">09</span> GUI — Swing</div>
+
+    <div class="note">
+      <strong>Swing</strong> = improved AWT. Lightweight (draws its own components, same look everywhere).
+      All Swing classes start with <strong>J</strong> → JFrame, JButton, JLabel, JTextField, etc.
+      More beautiful and feature-rich than AWT.
+    </div>
+
+    <!-- Code 30 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 30 — Swing Hello Window (JFrame basics)</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> javax.swing.*;
+<span class="kw">import</span> java.awt.*;
+
+<span class="kw">public class</span> <span class="cl">SwingHello</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        JFrame frame = <span class="kw">new</span> <span class="cl">JFrame</span>(<span class="st">"Swing Hello"</span>);
+        frame.<span class="fn">setSize</span>(<span class="nu">400</span>, <span class="nu">200</span>);
+        frame.<span class="fn">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+        frame.<span class="fn">setLayout</span>(<span class="kw">new</span> FlowLayout());
+
+        JLabel label   = <span class="kw">new</span> <span class="cl">JLabel</span>(<span class="st">"Enter name:"</span>);
+        JTextField tf  = <span class="kw">new</span> <span class="cl">JTextField</span>(<span class="nu">15</span>);
+        JButton btn    = <span class="kw">new</span> <span class="cl">JButton</span>(<span class="st">"Greet"</span>);
+        JLabel result  = <span class="kw">new</span> <span class="cl">JLabel</span>(<span class="st">""</span>);
+
+        btn.<span class="fn">addActionListener</span>(e -&gt;
+            result.<span class="fn">setText</span>(<span class="st">"Hello, "</span> + tf.<span class="fn">getText</span>() + <span class="st">"!"</span>)
+        );
+
+        frame.<span class="fn">add</span>(label); frame.<span class="fn">add</span>(tf);
+        frame.<span class="fn">add</span>(btn);   frame.<span class="fn">add</span>(result);
+        frame.<span class="fn">setVisible</span>(<span class="kw">true</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Window opens → type "Ravi" → click Greet → shows "Hello, Ravi!"</div>
+      </div>
+    </div>
+
+    <!-- Code 31 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 31 — Swing Login Form</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> javax.swing.*;
+<span class="kw">import</span> java.awt.*;
+
+<span class="kw">public class</span> <span class="cl">SwingLogin</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        JFrame f = <span class="kw">new</span> <span class="cl">JFrame</span>(<span class="st">"Login"</span>);
+        f.<span class="fn">setSize</span>(<span class="nu">350</span>, <span class="nu">220</span>);
+        f.<span class="fn">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+        f.<span class="fn">setLayout</span>(<span class="kw">new</span> GridLayout(<span class="nu">4</span>, <span class="nu">2</span>, <span class="nu">10</span>, <span class="nu">10</span>));
+
+        f.<span class="fn">add</span>(<span class="kw">new</span> JLabel(<span class="st">"Username:"</span>));
+        JTextField user = <span class="kw">new</span> JTextField();
+        f.<span class="fn">add</span>(user);
+
+        f.<span class="fn">add</span>(<span class="kw">new</span> JLabel(<span class="st">"Password:"</span>));
+        JPasswordField pass = <span class="kw">new</span> JPasswordField();
+        f.<span class="fn">add</span>(pass);
+
+        JButton login = <span class="kw">new</span> JButton(<span class="st">"Login"</span>);
+        JLabel msg    = <span class="kw">new</span> JLabel(<span class="st">""</span>);
+        f.<span class="fn">add</span>(login); f.<span class="fn">add</span>(msg);
+
+        login.<span class="fn">addActionListener</span>(e -> {
+            String u = user.<span class="fn">getText</span>();
+            String p = <span class="kw">new</span> String(pass.<span class="fn">getPassword</span>());
+            <span class="kw">if</span> (u.<span class="fn">equals</span>(<span class="st">"admin"</span>) &amp;&amp; p.<span class="fn">equals</span>(<span class="st">"1234"</span>))
+                msg.<span class="fn">setText</span>(<span class="st">"✓ Login Success!"</span>);
+            <span class="kw">else</span>
+                msg.<span class="fn">setText</span>(<span class="st">"✗ Invalid!"</span>);
+        });
+
+        f.<span class="fn">setVisible</span>(<span class="kw">true</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">admin / 1234 → ✓ Login Success!
+wrong input   → ✗ Invalid!</div>
+      </div>
+    </div>
+
+    <!-- Code 32 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 32 — Swing Drawing (Custom Graphics)</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> javax.swing.*;
+<span class="kw">import</span> java.awt.*;
+
+<span class="kw">class</span> <span class="cl">DrawPanel</span> <span class="kw">extends</span> <span class="cl">JPanel</span> {
+    <span class="an">@Override</span>
+    <span class="kw">protected void</span> <span class="fn">paintComponent</span>(Graphics g) {
+        <span class="kw">super</span>.<span class="fn">paintComponent</span>(g);
+        g.<span class="fn">setColor</span>(Color.RED);
+        g.<span class="fn">fillOval</span>(<span class="nu">50</span>, <span class="nu">50</span>, <span class="nu">100</span>, <span class="nu">100</span>);    <span class="cm">// red circle</span>
+
+        g.<span class="fn">setColor</span>(Color.BLUE);
+        g.<span class="fn">fillRect</span>(<span class="nu">200</span>, <span class="nu">50</span>, <span class="nu">120</span>, <span class="nu">80</span>);   <span class="cm">// blue rectangle</span>
+
+        g.<span class="fn">setColor</span>(Color.BLACK);
+        g.<span class="fn">setFont</span>(<span class="kw">new</span> Font(<span class="st">"Arial"</span>, Font.BOLD, <span class="nu">20</span>));
+        g.<span class="fn">drawString</span>(<span class="st">"Java Graphics"</span>, <span class="nu">80</span>, <span class="nu">200</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">SwingDraw</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        JFrame f = <span class="kw">new</span> JFrame(<span class="st">"Drawing"</span>);
+        f.<span class="fn">setSize</span>(<span class="nu">400</span>, <span class="nu">300</span>);
+        f.<span class="fn">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+        f.<span class="fn">add</span>(<span class="kw">new</span> DrawPanel());
+        f.<span class="fn">setVisible</span>(<span class="kw">true</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Window shows: Red filled circle, Blue rectangle, "Java Graphics" text</div>
+      </div>
+    </div>
+
+    <!-- Code 33 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 33 — JTable (Data Table Display)</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> javax.swing.*;
+
+<span class="kw">public class</span> <span class="cl">SwingTable</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        JFrame f = <span class="kw">new</span> JFrame(<span class="st">"Student Table"</span>);
+        f.<span class="fn">setSize</span>(<span class="nu">400</span>, <span class="nu">250</span>);
+        f.<span class="fn">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+
+        String[] cols = {<span class="st">"Name"</span>, <span class="st">"Age"</span>, <span class="st">"Marks"</span>};
+        Object[][] data = {
+            {<span class="st">"Ravi"</span>, <span class="nu">20</span>, <span class="nu">95</span>},
+            {<span class="st">"Sita"</span>, <span class="nu">21</span>, <span class="nu">88</span>},
+            {<span class="st">"Ajay"</span>, <span class="nu">19</span>, <span class="nu">76</span>}
+        };
+
+        JTable table = <span class="kw">new</span> JTable(data, cols);
+        f.<span class="fn">add</span>(<span class="kw">new</span> JScrollPane(table)); <span class="cm">// scroll pane for large data</span>
+        f.<span class="fn">setVisible</span>(<span class="kw">true</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Window shows a table:
+| Name | Age | Marks |
+| Ravi |  20 |  95   |
+| Sita |  21 |  88   |
+| Ajay |  19 |  76   |</div>
+      </div>
+    </div>
+
+    <!-- Code 34 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 34 — Swing Menu Bar &amp; Menus</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> javax.swing.*;
+
+<span class="kw">public class</span> <span class="cl">SwingMenu</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        JFrame f = <span class="kw">new</span> JFrame(<span class="st">"Menu Demo"</span>);
+        f.<span class="fn">setSize</span>(<span class="nu">400</span>, <span class="nu">300</span>);
+        f.<span class="fn">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+
+        JMenuBar mb    = <span class="kw">new</span> JMenuBar();
+        JMenu file     = <span class="kw">new</span> JMenu(<span class="st">"File"</span>);
+        JMenuItem open = <span class="kw">new</span> JMenuItem(<span class="st">"Open"</span>);
+        JMenuItem save = <span class="kw">new</span> JMenuItem(<span class="st">"Save"</span>);
+        JMenuItem exit = <span class="kw">new</span> JMenuItem(<span class="st">"Exit"</span>);
+
+        exit.<span class="fn">addActionListener</span>(e -> System.<span class="fn">exit</span>(<span class="nu">0</span>));
+        file.<span class="fn">add</span>(open); file.<span class="fn">add</span>(save); file.<span class="fn">addSeparator</span>(); file.<span class="fn">add</span>(exit);
+
+        JMenu help  = <span class="kw">new</span> JMenu(<span class="st">"Help"</span>);
+        help.<span class="fn">add</span>(<span class="kw">new</span> JMenuItem(<span class="st">"About"</span>));
+
+        mb.<span class="fn">add</span>(file); mb.<span class="fn">add</span>(help);
+        f.<span class="fn">setJMenuBar</span>(mb);
+        f.<span class="fn">setVisible</span>(<span class="kw">true</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Window with menu bar: [File] [Help]
+File menu → Open, Save, ─────, Exit
+Click Exit → closes the app</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 10 — JavaFX
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s10">
+    <div class="section-title"><span class="num">10</span> GUI — JavaFX (Modern GUI)</div>
+
+    <div class="note">
+      <strong>JavaFX</strong> = modern Java GUI framework. Uses FXML (like HTML), CSS for styling, and Scene Graph.
+      Much more beautiful than AWT/Swing. Gluon extends JavaFX for mobile (Android/iOS) apps.
+      <br><br>
+      <strong>Setup:</strong> Requires JavaFX SDK. Add to classpath: <code>--module-path /path/to/javafx/lib --add-modules javafx.controls,javafx.fxml</code>
+    </div>
+
+    <!-- Code 35 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 35 — JavaFX Hello World</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> javafx.application.Application;
+<span class="kw">import</span> javafx.scene.*;
+<span class="kw">import</span> javafx.scene.control.*;
+<span class="kw">import</span> javafx.scene.layout.*;
+<span class="kw">import</span> javafx.stage.Stage;
+
+<span class="kw">public class</span> <span class="cl">FXHello</span> <span class="kw">extends</span> <span class="cl">Application</span> {
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">start</span>(Stage stage) {
+        Label label = <span class="kw">new</span> Label(<span class="st">"Enter name:"</span>);
+        TextField tf = <span class="kw">new</span> TextField();
+        Button btn   = <span class="kw">new</span> Button(<span class="st">"Say Hello"</span>);
+        Label result = <span class="kw">new</span> Label();
+
+        btn.<span class="fn">setOnAction</span>(e -> result.<span class="fn">setText</span>(<span class="st">"Hello, "</span> + tf.<span class="fn">getText</span>() + <span class="st">"!"</span>));
+
+        VBox root = <span class="kw">new</span> VBox(<span class="nu">10</span>, label, tf, btn, result);
+        root.<span class="fn">setStyle</span>(<span class="st">"-fx-padding: 20; -fx-alignment: center;"</span>);
+
+        stage.<span class="fn">setScene</span>(<span class="kw">new</span> Scene(root, <span class="nu">300</span>, <span class="nu">200</span>));
+        stage.<span class="fn">setTitle</span>(<span class="st">"JavaFX Hello"</span>);
+        stage.<span class="fn">show</span>();
+    }
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) { <span class="fn">launch</span>(a); }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Clean modern window → type "Ravi" → click → shows "Hello, Ravi!"</div>
+      </div>
+    </div>
+
+    <!-- Code 36 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 36 — JavaFX with CSS Styling</span>
+        <span class="code-badge badge-gui">GUI</span>
+      </div>
+<pre><span class="kw">import</span> javafx.application.Application;
+<span class="kw">import</span> javafx.scene.*;
+<span class="kw">import</span> javafx.scene.control.*;
+<span class="kw">import</span> javafx.scene.layout.*;
+<span class="kw">import</span> javafx.stage.Stage;
+
+<span class="kw">public class</span> <span class="cl">FXStyled</span> <span class="kw">extends</span> <span class="cl">Application</span> {
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">start</span>(Stage stage) {
+        Button btn = <span class="kw">new</span> Button(<span class="st">"Click Me"</span>);
+        Label  lbl = <span class="kw">new</span> Label(<span class="st">"JavaFX is Beautiful!"</span>);
+
+        <span class="cm">// Inline CSS styling</span>
+        lbl.<span class="fn">setStyle</span>(<span class="st">"-fx-font-size:20; -fx-text-fill:#6c63ff; -fx-font-weight:bold;"</span>);
+        btn.<span class="fn">setStyle</span>(<span class="st">"-fx-background-color:#6c63ff; -fx-text-fill:white;"
+                    + "-fx-padding:10 20; -fx-font-size:14;"</span>);
+        btn.<span class="fn">setOnAction</span>(e -> lbl.<span class="fn">setText</span>(<span class="st">"Button clicked!"</span>));
+
+        VBox root = <span class="kw">new</span> VBox(<span class="nu">20</span>, lbl, btn);
+        root.<span class="fn">setStyle</span>(<span class="st">"-fx-alignment:center; -fx-background-color:#f0f4ff; -fx-padding:30;"</span>);
+
+        stage.<span class="fn">setScene</span>(<span class="kw">new</span> Scene(root, <span class="nu">350</span>, <span class="nu">200</span>));
+        stage.<span class="fn">setTitle</span>(<span class="st">"Styled JavaFX"</span>);
+        stage.<span class="fn">show</span>();
+    }
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) { <span class="fn">launch</span>(a); }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Beautiful styled window with purple label + purple button.
+Click → label text changes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 11 — JDBC
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s11">
+    <div class="section-title"><span class="num">11</span> JDBC — Database Connection</div>
+
+    <div class="note">
+      <strong>JDBC Steps (always same 5 steps):</strong><br>
+      1. Load Driver &nbsp;→&nbsp; 2. Connect to DB &nbsp;→&nbsp; 3. Create Statement &nbsp;→&nbsp; 4. Execute Query &nbsp;→&nbsp; 5. Close Connection
+    </div>
+
+    <!-- Code 37 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 37 — JDBC: Connect + Create Table + Insert</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">import</span> java.sql.*;
+
+<span class="kw">public class</span> <span class="cl">JDBCInsert</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        <span class="cm">// Step 1: Load driver (not needed in Java 8+, auto-loaded)</span>
+        Class.<span class="fn">forName</span>(<span class="st">"com.mysql.cj.jdbc.Driver"</span>);
+
+        <span class="cm">// Step 2: Connect</span>
+        Connection con = DriverManager.<span class="fn">getConnection</span>(
+            <span class="st">"jdbc:mysql://localhost:3306/mydb"</span>, <span class="st">"root"</span>, <span class="st">"password"</span>
+        );
+
+        <span class="cm">// Step 3: Create statement</span>
+        Statement st = con.<span class="fn">createStatement</span>();
+
+        <span class="cm">// Step 4: Create table</span>
+        st.<span class="fn">execute</span>(<span class="st">"CREATE TABLE IF NOT EXISTS students "</span> +
+                   <span class="st">"(id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), marks INT)"</span>);
+
+        <span class="cm">// Insert data</span>
+        st.<span class="fn">executeUpdate</span>(<span class="st">"INSERT INTO students(name,marks) VALUES('Ravi',95)"</span>);
+        st.<span class="fn">executeUpdate</span>(<span class="st">"INSERT INTO students(name,marks) VALUES('Sita',88)"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Records inserted!"</span>);
+
+        <span class="cm">// Step 5: Close</span>
+        con.<span class="fn">close</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Records inserted!</div>
+      </div>
+    </div>
+
+    <!-- Code 38 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 38 — JDBC: Select + PreparedStatement (safe)</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">import</span> java.sql.*;
+
+<span class="kw">public class</span> <span class="cl">JDBCSelect</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        Connection con = DriverManager.<span class="fn">getConnection</span>(
+            <span class="st">"jdbc:mysql://localhost:3306/mydb"</span>, <span class="st">"root"</span>, <span class="st">"password"</span>);
+
+        <span class="cm">// Select all</span>
+        ResultSet rs = con.<span class="fn">createStatement</span>().<span class="fn">executeQuery</span>(<span class="st">"SELECT * FROM students"</span>);
+        System.out.<span class="fn">printf</span>(<span class="st">"%-5s %-15s %s%n"</span>, <span class="st">"ID"</span>, <span class="st">"NAME"</span>, <span class="st">"MARKS"</span>);
+        <span class="kw">while</span> (rs.<span class="fn">next</span>()) {
+            System.out.<span class="fn">printf</span>(<span class="st">"%-5d %-15s %d%n"</span>,
+                rs.<span class="fn">getInt</span>(<span class="st">"id"</span>), rs.<span class="fn">getString</span>(<span class="st">"name"</span>), rs.<span class="fn">getInt</span>(<span class="st">"marks"</span>));
+        }
+
+        <span class="cm">// PreparedStatement — safe, prevents SQL injection</span>
+        PreparedStatement ps = con.<span class="fn">prepareStatement</span>(
+            <span class="st">"SELECT * FROM students WHERE marks &gt; ?"</span>);
+        ps.<span class="fn">setInt</span>(<span class="nu">1</span>, <span class="nu">90</span>);
+        ResultSet rs2 = ps.<span class="fn">executeQuery</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"\nTop scorers (marks > 90):"</span>);
+        <span class="kw">while</span> (rs2.<span class="fn">next</span>()) System.out.<span class="fn">println</span>(rs2.<span class="fn">getString</span>(<span class="st">"name"</span>));
+        con.<span class="fn">close</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">ID    NAME            MARKS
+1     Ravi            95
+2     Sita            88
+
+Top scorers (marks > 90):
+Ravi</div>
+      </div>
+    </div>
+
+    <!-- Code 39 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 39 — JDBC: Update + Delete</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">import</span> java.sql.*;
+
+<span class="kw">public class</span> <span class="cl">JDBCUpdate</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        Connection con = DriverManager.<span class="fn">getConnection</span>(
+            <span class="st">"jdbc:mysql://localhost:3306/mydb"</span>, <span class="st">"root"</span>, <span class="st">"password"</span>);
+        Statement st = con.<span class="fn">createStatement</span>();
+
+        <span class="cm">// Update</span>
+        <span class="kw">int</span> rows = st.<span class="fn">executeUpdate</span>(<span class="st">"UPDATE students SET marks=100 WHERE name='Ravi'"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Updated rows: "</span> + rows);
+
+        <span class="cm">// Delete</span>
+        rows = st.<span class="fn">executeUpdate</span>(<span class="st">"DELETE FROM students WHERE name='Sita'"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Deleted rows: "</span> + rows);
+
+        con.<span class="fn">close</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Updated rows: 1
+Deleted rows: 1</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 12 — SOCKET & API
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s12">
+    <div class="section-title"><span class="num">12</span> Socket &amp; API Programming</div>
+
+    <div class="note">
+      <strong>Socket Programming:</strong> Allows two programs (client &amp; server) to communicate over a network.
+      Server waits → Client connects → They exchange messages.
+      <br><br>
+      <strong>HTTP API:</strong> Call web APIs (like REST APIs) using HttpURLConnection or HttpClient.
+    </div>
+
+    <!-- Code 40 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 40 — Simple Server (Socket)</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">import</span> java.net.*;
+<span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">SimpleServer</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        ServerSocket server = <span class="kw">new</span> ServerSocket(<span class="nu">5000</span>); <span class="cm">// listen on port 5000</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Server started. Waiting for client..."</span>);
+
+        Socket client = server.<span class="fn">accept</span>();              <span class="cm">// blocks until client connects</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Client connected!"</span>);
+
+        BufferedReader in = <span class="kw">new</span> BufferedReader(
+            <span class="kw">new</span> InputStreamReader(client.<span class="fn">getInputStream</span>()));
+        PrintWriter out = <span class="kw">new</span> PrintWriter(client.<span class="fn">getOutputStream</span>(), <span class="kw">true</span>);
+
+        String msg = in.<span class="fn">readLine</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Client says: "</span> + msg);
+        out.<span class="fn">println</span>(<span class="st">"Echo: "</span> + msg);           <span class="cm">// echo back</span>
+
+        client.<span class="fn">close</span>(); server.<span class="fn">close</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Done."</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output (Server side)</div>
+        <div class="output-text">Server started. Waiting for client...
+Client connected!
+Client says: Hello Server
+Done.</div>
+      </div>
+    </div>
+
+    <!-- Code 41 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 41 — Simple Client (Socket)</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">import</span> java.net.*;
+<span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">SimpleClient</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        Socket socket = <span class="kw">new</span> Socket(<span class="st">"localhost"</span>, <span class="nu">5000</span>); <span class="cm">// connect to server</span>
+        PrintWriter out = <span class="kw">new</span> PrintWriter(socket.<span class="fn">getOutputStream</span>(), <span class="kw">true</span>);
+        BufferedReader in = <span class="kw">new</span> BufferedReader(
+            <span class="kw">new</span> InputStreamReader(socket.<span class="fn">getInputStream</span>()));
+
+        out.<span class="fn">println</span>(<span class="st">"Hello Server"</span>);       <span class="cm">// send message</span>
+        String reply = in.<span class="fn">readLine</span>();       <span class="cm">// get echo</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Server replied: "</span> + reply);
+
+        socket.<span class="fn">close</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output (Client side)</div>
+        <div class="output-text">Server replied: Echo: Hello Server</div>
+      </div>
+    </div>
+
+    <!-- Code 42 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 42 — HTTP GET API Call (fetch JSON data)</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">import</span> java.net.*;
+<span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">APICall</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        URL url = <span class="kw">new</span> URL(<span class="st">"https://jsonplaceholder.typicode.com/todos/1"</span>);
+        HttpURLConnection con = (HttpURLConnection) url.<span class="fn">openConnection</span>();
+        con.<span class="fn">setRequestMethod</span>(<span class="st">"GET"</span>);
+
+        <span class="kw">int</span> status = con.<span class="fn">getResponseCode</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Response Code: "</span> + status);
+
+        BufferedReader reader = <span class="kw">new</span> BufferedReader(
+            <span class="kw">new</span> InputStreamReader(con.<span class="fn">getInputStream</span>()));
+        StringBuilder sb = <span class="kw">new</span> StringBuilder();
+        String line;
+        <span class="kw">while</span> ((line = reader.<span class="fn">readLine</span>()) != <span class="kw">null</span>) sb.<span class="fn">append</span>(line);
+
+        System.out.<span class="fn">println</span>(<span class="st">"Response: "</span> + sb);
+        con.<span class="fn">disconnect</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Response Code: 200
+Response: {"userId":1,"id":1,"title":"delectus aut autem","completed":false}</div>
+      </div>
+    </div>
+
+    <!-- Code 43 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 43 — Multi-client Chat Server (Threads + Sockets)</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="kw">import</span> java.net.*;
+<span class="kw">import</span> java.io.*;
+<span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cl">ChatServer</span> {
+    <span class="kw">static</span> List&lt;PrintWriter&gt; clients = <span class="kw">new</span> ArrayList&lt;&gt;();
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        ServerSocket server = <span class="kw">new</span> ServerSocket(<span class="nu">6000</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Chat server on port 6000"</span>);
+
+        <span class="kw">while</span> (<span class="kw">true</span>) {
+            Socket s = server.<span class="fn">accept</span>();
+            PrintWriter pw = <span class="kw">new</span> PrintWriter(s.<span class="fn">getOutputStream</span>(), <span class="kw">true</span>);
+            clients.<span class="fn">add</span>(pw);
+            <span class="kw">new</span> Thread(() -> {
+                <span class="kw">try</span> {
+                    BufferedReader br = <span class="kw">new</span> BufferedReader(
+                        <span class="kw">new</span> InputStreamReader(s.<span class="fn">getInputStream</span>()));
+                    String msg;
+                    <span class="kw">while</span> ((msg = br.<span class="fn">readLine</span>()) != <span class="kw">null</span>)
+                        <span class="kw">for</span> (PrintWriter c : clients) c.<span class="fn">println</span>(msg); <span class="cm">// broadcast</span>
+                } <span class="kw">catch</span> (IOException e) { clients.<span class="fn">remove</span>(pw); }
+            }).<span class="fn">start</span>();
+        }
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Chat server on port 6000
+(Each client message is broadcast to ALL connected clients)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 13 — FILE I/O
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s13">
+    <div class="section-title"><span class="num">13</span> File I/O &amp; Conversion</div>
+
+    <!-- Code 44 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 44 — Write &amp; Read Text File</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">FileReadWrite</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> IOException {
+        <span class="cm">// Write to file</span>
+        FileWriter fw = <span class="kw">new</span> FileWriter(<span class="st">"data.txt"</span>);
+        fw.<span class="fn">write</span>(<span class="st">"Line 1: Java is great\n"</span>);
+        fw.<span class="fn">write</span>(<span class="st">"Line 2: File I/O is easy\n"</span>);
+        fw.<span class="fn">close</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Written to file."</span>);
+
+        <span class="cm">// Read from file</span>
+        BufferedReader br = <span class="kw">new</span> BufferedReader(<span class="kw">new</span> FileReader(<span class="st">"data.txt"</span>));
+        String line;
+        System.out.<span class="fn">println</span>(<span class="st">"--- File Contents ---"</span>);
+        <span class="kw">while</span> ((line = br.<span class="fn">readLine</span>()) != <span class="kw">null</span>) System.out.<span class="fn">println</span>(line);
+        br.<span class="fn">close</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Written to file.
+--- File Contents ---
+Line 1: Java is great
+Line 2: File I/O is easy</div>
+      </div>
+    </div>
+
+    <!-- Code 45 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 45 — Object Serialization (Object to File)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.io.*;
+
+<span class="kw">class</span> <span class="cl">Student</span> <span class="kw">implements</span> <span class="cl">Serializable</span> {
+    String name; <span class="kw">int</span> marks;
+    <span class="fn">Student</span>(String n, <span class="kw">int</span> m) { name = n; marks = m; }
+}
+
+<span class="kw">public class</span> <span class="cl">Serialization</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        Student s = <span class="kw">new</span> Student(<span class="st">"Ravi"</span>, <span class="nu">95</span>);
+
+        <span class="cm">// Serialize: object → file</span>
+        ObjectOutputStream oos = <span class="kw">new</span> ObjectOutputStream(<span class="kw">new</span> FileOutputStream(<span class="st">"student.ser"</span>));
+        oos.<span class="fn">writeObject</span>(s);
+        oos.<span class="fn">close</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Object saved to file."</span>);
+
+        <span class="cm">// Deserialize: file → object</span>
+        ObjectInputStream ois = <span class="kw">new</span> ObjectInputStream(<span class="kw">new</span> FileInputStream(<span class="st">"student.ser"</span>));
+        Student loaded = (Student) ois.<span class="fn">readObject</span>();
+        ois.<span class="fn">close</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Loaded: "</span> + loaded.name + <span class="st">", Marks: "</span> + loaded.marks);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Object saved to file.
+Loaded: Ravi, Marks: 95</div>
+      </div>
+    </div>
+
+    <!-- Code 46 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 46 — File Copy (Binary)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">FileCopy</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> IOException {
+        String src = <span class="st">"source.txt"</span>, dst = <span class="st">"copy.txt"</span>;
+
+        <span class="cm">// Create source file first</span>
+        <span class="kw">new</span> FileWriter(src).<span class="fn">write</span>(<span class="st">"This is the source file content"</span>);
+
+        <span class="cm">// Copy using streams</span>
+        <span class="kw">try</span> (FileInputStream in = <span class="kw">new</span> FileInputStream(src);
+             FileOutputStream out = <span class="kw">new</span> FileOutputStream(dst)) {
+            <span class="kw">byte</span>[] buf = <span class="kw">new byte</span>[<span class="nu">1024</span>];
+            <span class="kw">int</span> n;
+            <span class="kw">while</span> ((n = in.<span class="fn">read</span>(buf)) != -<span class="nu">1</span>) out.<span class="fn">write</span>(buf, <span class="nu">0</span>, n);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"File copied: "</span> + src + <span class="st">" → "</span> + dst);
+
+        <span class="cm">// Verify</span>
+        File f = <span class="kw">new</span> File(dst);
+        System.out.<span class="fn">println</span>(<span class="st">"Copy size: "</span> + f.<span class="fn">length</span>() + <span class="st">" bytes"</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">File copied: source.txt → copy.txt
+Copy size: 31 bytes</div>
+      </div>
+    </div>
+
+    <!-- Code 47 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 47 — File Class (info, list, create, delete)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">FileClassDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> IOException {
+        File f = <span class="kw">new</span> File(<span class="st">"notes.txt"</span>);
+        f.<span class="fn">createNewFile</span>();                        <span class="cm">// create</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Exists: "</span>     + f.<span class="fn">exists</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Name: "</span>       + f.<span class="fn">getName</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Abs Path: "</span>  + f.<span class="fn">getAbsolutePath</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Is File: "</span>   + f.<span class="fn">isFile</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Is Dir: "</span>    + f.<span class="fn">isDirectory</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Size: "</span>      + f.<span class="fn">length</span>() + <span class="st">" bytes"</span>);
+
+        <span class="cm">// List current directory</span>
+        File dir = <span class="kw">new</span> File(<span class="st">"."</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"Files in dir:"</span>);
+        <span class="kw">for</span> (String s : dir.<span class="fn">list</span>()) System.out.<span class="fn">println</span>(<span class="st">"  "</span> + s);
+
+        f.<span class="fn">delete</span>();                               <span class="cm">// delete</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Deleted: "</span> + !f.<span class="fn">exists</span>());
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Exists: true
+Name: notes.txt
+Is File: true
+Is Dir: false
+Size: 0 bytes
+Files in dir:
+  notes.txt  ...
+Deleted: true</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MORE CODES — OOP, LAMBDA, etc.
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title"><span class="num">+</span> Extra Codes (OOP, Lambda, Arrays)</div>
+
+    <!-- Code 48 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 48 — Class &amp; Objects (OOP Basics)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">class</span> <span class="cl">BankAccount</span> {
+    String owner;
+    <span class="kw">double</span> balance;
+
+    <span class="fn">BankAccount</span>(String name, <span class="kw">double</span> amt) { owner = name; balance = amt; }
+
+    <span class="kw">void</span> <span class="fn">deposit</span>(<span class="kw">double</span> amt)  { balance += amt; System.out.<span class="fn">println</span>(<span class="st">"Deposited: "</span> + amt); }
+    <span class="kw">void</span> <span class="fn">withdraw</span>(<span class="kw">double</span> amt) {
+        <span class="kw">if</span> (amt &gt; balance) System.out.<span class="fn">println</span>(<span class="st">"Insufficient!"</span>);
+        <span class="kw">else</span> { balance -= amt; System.out.<span class="fn">println</span>(<span class="st">"Withdrawn: "</span> + amt); }
+    }
+    <span class="kw">void</span> <span class="fn">show</span>() { System.out.<span class="fn">println</span>(owner + <span class="st">" Balance: ₹"</span> + balance); }
+}
+
+<span class="kw">public class</span> <span class="cl">OOPDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        BankAccount acc = <span class="kw">new</span> BankAccount(<span class="st">"Ravi"</span>, <span class="nu">5000</span>);
+        acc.<span class="fn">show</span>();
+        acc.<span class="fn">deposit</span>(<span class="nu">2000</span>);
+        acc.<span class="fn">withdraw</span>(<span class="nu">1000</span>);
+        acc.<span class="fn">withdraw</span>(<span class="nu">9000</span>); <span class="cm">// too much</span>
+        acc.<span class="fn">show</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Ravi Balance: ₹5000.0
+Deposited: 2000.0
+Withdrawn: 1000.0
+Insufficient!
+Ravi Balance: ₹6000.0</div>
+      </div>
+    </div>
+
+    <!-- Code 49 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 49 — Inheritance + Polymorphism</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">class</span> <span class="cl">Animal</span> {
+    String name;
+    <span class="fn">Animal</span>(String n) { name = n; }
+    <span class="kw">void</span> <span class="fn">sound</span>() { System.out.<span class="fn">println</span>(name + <span class="st">" makes a sound"</span>); }
+}
+
+<span class="kw">class</span> <span class="cl">Dog</span> <span class="kw">extends</span> <span class="cl">Animal</span> {
+    <span class="fn">Dog</span>(String n) { <span class="kw">super</span>(n); }
+    <span class="an">@Override</span>
+    <span class="kw">void</span> <span class="fn">sound</span>() { System.out.<span class="fn">println</span>(name + <span class="st">" says: Woof!"</span>); }
+}
+
+<span class="kw">class</span> <span class="cl">Cat</span> <span class="kw">extends</span> <span class="cl">Animal</span> {
+    <span class="fn">Cat</span>(String n) { <span class="kw">super</span>(n); }
+    <span class="an">@Override</span>
+    <span class="kw">void</span> <span class="fn">sound</span>() { System.out.<span class="fn">println</span>(name + <span class="st">" says: Meow!"</span>); }
+}
+
+<span class="kw">public class</span> <span class="cl">InheritanceDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Animal[] animals = { <span class="kw">new</span> Dog(<span class="st">"Rex"</span>), <span class="kw">new</span> Cat(<span class="st">"Whiskers"</span>), <span class="kw">new</span> Animal(<span class="st">"Bird"</span>) };
+        <span class="kw">for</span> (Animal a : animals) a.<span class="fn">sound</span>(); <span class="cm">// polymorphism</span>
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Rex says: Woof!
+Whiskers says: Meow!
+Bird makes a sound</div>
+      </div>
+    </div>
+
+    <!-- Code 50 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 50 — Interface + Abstract Class</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">interface</span> <span class="cl">Drawable</span> {
+    <span class="kw">void</span> <span class="fn">draw</span>();        <span class="cm">// must implement</span>
+    <span class="kw">default void</span> <span class="fn">info</span>() { System.out.<span class="fn">println</span>(<span class="st">"I am a shape"</span>); } <span class="cm">// optional</span>
+}
+
+<span class="kw">abstract class</span> <span class="cl">Shape</span> <span class="kw">implements</span> <span class="cl">Drawable</span> {
+    String color;
+    <span class="fn">Shape</span>(String c) { color = c; }
+    <span class="kw">abstract double</span> <span class="fn">area</span>();
+}
+
+<span class="kw">class</span> <span class="cl">Circle</span> <span class="kw">extends</span> <span class="cl">Shape</span> {
+    <span class="kw">double</span> r;
+    <span class="fn">Circle</span>(String c, <span class="kw">double</span> r) { <span class="kw">super</span>(c); <span class="kw">this</span>.r = r; }
+    <span class="kw">public double</span> <span class="fn">area</span>() { <span class="kw">return</span> Math.PI * r * r; }
+    <span class="kw">public void</span> <span class="fn">draw</span>() { System.out.<span class="fn">printf</span>(<span class="st">"Drawing %s circle, area=%.2f%n"</span>, color, <span class="fn">area</span>()); }
+}
+
+<span class="kw">public class</span> <span class="cl">InterfaceDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Circle c = <span class="kw">new</span> Circle(<span class="st">"Red"</span>, <span class="nu">5</span>);
+        c.<span class="fn">info</span>();  c.<span class="fn">draw</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">I am a shape
+Drawing Red circle, area=78.54</div>
+      </div>
+    </div>
+
+    <!-- Code 51 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 51 — Lambda Expressions &amp; Functional Interfaces</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cl">LambdaDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// Lambda as Runnable</span>
+        Runnable r = () -> System.out.<span class="fn">println</span>(<span class="st">"Lambda thread running!"</span>);
+        <span class="kw">new</span> Thread(r).<span class="fn">start</span>();
+
+        <span class="cm">// Sort with lambda</span>
+        List&lt;String&gt; names = Arrays.<span class="fn">asList</span>(<span class="st">"Banana"</span>, <span class="st">"Apple"</span>, <span class="st">"Cherry"</span>);
+        names.<span class="fn">sort</span>((a, b) -> a.<span class="fn">compareTo</span>(b));
+        System.out.<span class="fn">println</span>(<span class="st">"Sorted: "</span> + names);
+
+        <span class="cm">// Lambda with streams</span>
+        names.<span class="fn">stream</span>()
+             .<span class="fn">filter</span>(n -> n.<span class="fn">startsWith</span>(<span class="st">"A"</span>))
+             .<span class="fn">forEach</span>(System.out::println);
+
+        <span class="cm">// Math lambda</span>
+        java.util.function.BiFunction&lt;Integer, Integer, Integer&gt; add = (a, b) -> a + b;
+        System.out.<span class="fn">println</span>(<span class="st">"5 + 3 = "</span> + add.<span class="fn">apply</span>(<span class="nu">5</span>, <span class="nu">3</span>));
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Lambda thread running!
+Sorted: [Apple, Banana, Cherry]
+Apple
+5 + 3 = 8</div>
+      </div>
+    </div>
+
+    <!-- Code 52 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 52 — 2D Array (Matrix Addition)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">MatrixAdd</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[][] A = {{<span class="nu">1</span>,<span class="nu">2</span>,<span class="nu">3</span>}, {<span class="nu">4</span>,<span class="nu">5</span>,<span class="nu">6</span>}};
+        <span class="kw">int</span>[][] B = {{<span class="nu">7</span>,<span class="nu">8</span>,<span class="nu">9</span>}, {<span class="nu">1</span>,<span class="nu">2</span>,<span class="nu">3</span>}};
+        <span class="kw">int</span>[][] C = <span class="kw">new int</span>[<span class="nu">2</span>][<span class="nu">3</span>];
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">2</span>; i++)
+            <span class="kw">for</span> (<span class="kw">int</span> j = <span class="nu">0</span>; j &lt; <span class="nu">3</span>; j++)
+                C[i][j] = A[i][j] + B[i][j];
+
+        System.out.<span class="fn">println</span>(<span class="st">"Result:"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span>[] row : C) {
+            <span class="kw">for</span> (<span class="kw">int</span> v : row) System.out.<span class="fn">printf</span>(<span class="st">"%4d"</span>, v);
+            System.out.<span class="fn">println</span>();
+        }
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Result:
+   8  10  12
+   5   7   9</div>
+      </div>
+    </div>
+
+    <!-- Code 53 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 53 — Recursion (Factorial + Fibonacci)</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">Recursion</span> {
+    <span class="kw">static int</span> <span class="fn">factorial</span>(<span class="kw">int</span> n) {
+        <span class="kw">if</span> (n == <span class="nu">0</span>) <span class="kw">return</span> <span class="nu">1</span>;
+        <span class="kw">return</span> n * <span class="fn">factorial</span>(n - <span class="nu">1</span>);
+    }
+
+    <span class="kw">static int</span> <span class="fn">fibonacci</span>(<span class="kw">int</span> n) {
+        <span class="kw">if</span> (n &lt;= <span class="nu">1</span>) <span class="kw">return</span> n;
+        <span class="kw">return</span> <span class="fn">fibonacci</span>(n - <span class="nu">1</span>) + <span class="fn">fibonacci</span>(n - <span class="nu">2</span>);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        System.out.<span class="fn">println</span>(<span class="st">"5! = "</span> + <span class="fn">factorial</span>(<span class="nu">5</span>));
+        System.out.<span class="fn">print</span>(<span class="st">"Fibonacci: "</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nu">0</span>; i &lt; <span class="nu">8</span>; i++) System.out.<span class="fn">print</span>(<span class="fn">fibonacci</span>(i) + <span class="st">" "</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">5! = 120
+Fibonacci: 0 1 1 2 3 5 8 13</div>
+      </div>
+    </div>
+
+    <!-- Code 54 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 54 — Varargs (variable arguments)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">VarargsDemo</span> {
+    <span class="cm">// ... means any number of ints can be passed</span>
+    <span class="kw">static int</span> <span class="fn">sum</span>(<span class="kw">int</span>... nums) {
+        <span class="kw">int</span> total = <span class="nu">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> n : nums) total += n;
+        <span class="kw">return</span> total;
+    }
+
+    <span class="kw">static</span> String <span class="fn">join</span>(String sep, String... words) {
+        <span class="kw">return</span> String.<span class="fn">join</span>(sep, words);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        System.out.<span class="fn">println</span>(<span class="fn">sum</span>(<span class="nu">1</span>, <span class="nu">2</span>));
+        System.out.<span class="fn">println</span>(<span class="fn">sum</span>(<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>, <span class="nu">4</span>, <span class="nu">5</span>));
+        System.out.<span class="fn">println</span>(<span class="fn">join</span>(<span class="st">"-"</span>, <span class="st">"Java"</span>, <span class="st">"is"</span>, <span class="st">"fun"</span>));
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">3
+15
+Java-is-fun</div>
+      </div>
+    </div>
+
+    <!-- Code 55 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 55 — Enum with Methods</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">enum</span> <span class="cl">Day</span> {
+    MON, TUE, WED, THU, FRI, SAT, SUN;
+
+    <span class="kw">boolean</span> <span class="fn">isWeekend</span>() {
+        <span class="kw">return</span> <span class="kw">this</span> == SAT || <span class="kw">this</span> == SUN;
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">EnumDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Day d = Day.SAT;
+        System.out.<span class="fn">println</span>(d + <span class="st">" weekend? "</span> + d.<span class="fn">isWeekend</span>());
+
+        <span class="kw">for</span> (Day day : Day.<span class="fn">values</span>())
+            System.out.<span class="fn">println</span>(day.<span class="fn">ordinal</span>() + <span class="st">": "</span> + day);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">SAT weekend? true
+0: MON
+1: TUE
+...
+6: SUN</div>
+      </div>
+    </div>
+
+    <!-- Code 56 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 56 — Generics (type-safe class)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">class</span> <span class="cl">Box</span>&lt;T&gt; {     <span class="cm">// T = any type</span>
+    T value;
+    <span class="fn">Box</span>(T v) { value = v; }
+    T <span class="fn">get</span>() { <span class="kw">return</span> value; }
+    <span class="kw">void</span> <span class="fn">show</span>() { System.out.<span class="fn">println</span>(<span class="st">"Box holds: "</span> + value + <span class="st">" ["</span> + value.<span class="fn">getClass</span>().<span class="fn">getSimpleName</span>() + <span class="st">"]"</span>); }
+}
+
+<span class="kw">public class</span> <span class="cl">GenericsDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Box&lt;Integer&gt; intBox = <span class="kw">new</span> Box&lt;&gt;(<span class="nu">42</span>);
+        Box&lt;String&gt;  strBox = <span class="kw">new</span> Box&lt;&gt;(<span class="st">"Hello"</span>);
+        Box&lt;Double&gt;  dblBox = <span class="kw">new</span> Box&lt;&gt;(<span class="nu">3.14</span>);
+        intBox.<span class="fn">show</span>(); strBox.<span class="fn">show</span>(); dblBox.<span class="fn">show</span>();
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Box holds: 42 [Integer]
+Box holds: Hello [String]
+Box holds: 3.14 [Double]</div>
+      </div>
+    </div>
+
+    <!-- Code 57 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 57 — Static Methods + Static Block</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">StaticDemo</span> {
+    <span class="kw">static int</span> count;
+
+    <span class="kw">static</span> {  <span class="cm">// runs once when class loads</span>
+        count = <span class="nu">0</span>;
+        System.out.<span class="fn">println</span>(<span class="st">"Static block: class loaded"</span>);
+    }
+
+    <span class="kw">static void</span> <span class="fn">increment</span>() { count++; }
+    <span class="kw">static int</span>  <span class="fn">getCount</span>()  { <span class="kw">return</span> count; }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">increment</span>(); <span class="fn">increment</span>(); <span class="fn">increment</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Count: "</span> + <span class="fn">getCount</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Sqrt(16): "</span> + Math.<span class="fn">sqrt</span>(<span class="nu">16</span>)); <span class="cm">// static method</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Max: "</span> + Math.<span class="fn">max</span>(<span class="nu">10</span>, <span class="nu">20</span>));
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Static block: class loaded
+Count: 3
+Sqrt(16): 4.0
+Max: 20</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 14 — SNAKE GAME
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s14">
+    <div class="section-title"><span class="num">14</span> Project — Snake Game (Swing)</div>
+
+    <div class="note">
+      <strong>Snake Game Concepts:</strong> The snake is a list of points. Each frame: move head forward, check collision with food/walls/body, add food point if eaten.
+      Uses <code>javax.swing.Timer</code> for the game loop. Arrow keys control direction.
+    </div>
+
+    <!-- Code 58 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 58 — Snake Game (Complete Swing)</span>
+        <span class="code-badge badge-proj">Project</span>
+      </div>
+<pre><span class="kw">import</span> javax.swing.*;
+<span class="kw">import</span> java.awt.*;
+<span class="kw">import</span> java.awt.event.*;
+<span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cl">SnakeGame</span> <span class="kw">extends</span> <span class="cl">JPanel</span> <span class="kw">implements</span> <span class="cl">ActionListener</span>, <span class="cl">KeyListener</span> {
+    <span class="kw">static final int</span> W = <span class="nu">500</span>, H = <span class="nu">500</span>, SIZE = <span class="nu">20</span>;
+
+    LinkedList&lt;Point&gt; snake = <span class="kw">new</span> LinkedList&lt;&gt;();
+    Point food;
+    <span class="kw">int</span> dx = SIZE, dy = <span class="nu">0</span>; <span class="cm">// direction</span>
+    <span class="kw">boolean</span> running = <span class="kw">true</span>;
+    Timer timer;
+
+    <span class="fn">SnakeGame</span>() {
+        <span class="fn">setPreferredSize</span>(<span class="kw">new</span> Dimension(W, H));
+        <span class="fn">setBackground</span>(Color.BLACK);
+        <span class="fn">setFocusable</span>(<span class="kw">true</span>);
+        <span class="fn">addKeyListener</span>(<span class="kw">this</span>);
+
+        <span class="cm">// Initial snake (3 segments)</span>
+        snake.<span class="fn">add</span>(<span class="kw">new</span> Point(<span class="nu">100</span>, <span class="nu">100</span>));
+        snake.<span class="fn">add</span>(<span class="kw">new</span> Point(<span class="nu">80</span>, <span class="nu">100</span>));
+        snake.<span class="fn">add</span>(<span class="kw">new</span> Point(<span class="nu">60</span>, <span class="nu">100</span>));
+
+        <span class="fn">spawnFood</span>();
+        timer = <span class="kw">new</span> Timer(<span class="nu">150</span>, <span class="kw">this</span>); <span class="cm">// 150ms game loop</span>
+        timer.<span class="fn">start</span>();
+    }
+
+    <span class="kw">void</span> <span class="fn">spawnFood</span>() {
+        Random r = <span class="kw">new</span> Random();
+        food = <span class="kw">new</span> Point(r.<span class="fn">nextInt</span>(W / SIZE) * SIZE, r.<span class="fn">nextInt</span>(H / SIZE) * SIZE);
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">actionPerformed</span>(ActionEvent e) {  <span class="cm">// game loop tick</span>
+        <span class="kw">if</span> (!running) <span class="kw">return</span>;
+
+        Point head = snake.<span class="fn">getFirst</span>();
+        Point newHead = <span class="kw">new</span> Point(head.x + dx, head.y + dy);
+
+        <span class="cm">// Wall collision</span>
+        <span class="kw">if</span> (newHead.x &lt; <span class="nu">0</span> || newHead.x &gt;= W || newHead.y &lt; <span class="nu">0</span> || newHead.y &gt;= H) {
+            running = <span class="kw">false</span>; <span class="fn">repaint</span>(); <span class="kw">return</span>;
+        }
+
+        <span class="cm">// Self collision</span>
+        <span class="kw">if</span> (snake.<span class="fn">contains</span>(newHead)) { running = <span class="kw">false</span>; <span class="fn">repaint</span>(); <span class="kw">return</span>; }
+
+        snake.<span class="fn">addFirst</span>(newHead);
+
+        <span class="kw">if</span> (newHead.<span class="fn">equals</span>(food)) {  <span class="cm">// ate food</span>
+            <span class="fn">spawnFood</span>();
+        } <span class="kw">else</span> {
+            snake.<span class="fn">removeLast</span>();       <span class="cm">// move (not grow)</span>
+        }
+        <span class="fn">repaint</span>();
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">protected void</span> <span class="fn">paintComponent</span>(Graphics g) {
+        <span class="kw">super</span>.<span class="fn">paintComponent</span>(g);
+        <span class="kw">if</span> (!running) {
+            g.<span class="fn">setColor</span>(Color.RED);
+            g.<span class="fn">setFont</span>(<span class="kw">new</span> Font(<span class="st">"Arial"</span>, Font.BOLD, <span class="nu">36</span>));
+            g.<span class="fn">drawString</span>(<span class="st">"GAME OVER"</span>, W/<span class="nu">2</span>-<span class="nu">90</span>, H/<span class="nu">2</span>);
+            g.<span class="fn">setFont</span>(<span class="kw">new</span> Font(<span class="st">"Arial"</span>, Font.PLAIN, <span class="nu">18</span>));
+            g.<span class="fn">drawString</span>(<span class="st">"Score: "</span> + (snake.<span class="fn">size</span>()-<span class="nu">3</span>), W/<span class="nu">2</span>-<span class="nu">40</span>, H/<span class="nu">2</span>+<span class="nu">30</span>);
+            <span class="kw">return</span>;
+        }
+        <span class="cm">// Draw food</span>
+        g.<span class="fn">setColor</span>(Color.RED);
+        g.<span class="fn">fillOval</span>(food.x, food.y, SIZE, SIZE);
+
+        <span class="cm">// Draw snake</span>
+        <span class="kw">boolean</span> isHead = <span class="kw">true</span>;
+        <span class="kw">for</span> (Point p : snake) {
+            g.<span class="fn">setColor</span>(isHead ? Color.YELLOW : Color.GREEN);
+            g.<span class="fn">fillRect</span>(p.x+<span class="nu">1</span>, p.y+<span class="nu">1</span>, SIZE-<span class="nu">2</span>, SIZE-<span class="nu">2</span>);
+            isHead = <span class="kw">false</span>;
+        }
+        <span class="cm">// Score</span>
+        g.<span class="fn">setColor</span>(Color.WHITE);
+        g.<span class="fn">drawString</span>(<span class="st">"Score: "</span> + (snake.<span class="fn">size</span>()-<span class="nu">3</span>), <span class="nu">10</span>, <span class="nu">15</span>);
+    }
+
+    <span class="kw">public void</span> <span class="fn">keyPressed</span>(KeyEvent e) {
+        <span class="kw">switch</span> (e.<span class="fn">getKeyCode</span>()) {
+            <span class="kw">case</span> KeyEvent.VK_UP:    <span class="kw">if</span> (dy==<span class="nu">0</span>) { dx=<span class="nu">0</span>; dy=-SIZE; } <span class="kw">break</span>;
+            <span class="kw">case</span> KeyEvent.VK_DOWN:  <span class="kw">if</span> (dy==<span class="nu">0</span>) { dx=<span class="nu">0</span>; dy= SIZE; } <span class="kw">break</span>;
+            <span class="kw">case</span> KeyEvent.VK_LEFT:  <span class="kw">if</span> (dx==<span class="nu">0</span>) { dx=-SIZE; dy=<span class="nu">0</span>; } <span class="kw">break</span>;
+            <span class="kw">case</span> KeyEvent.VK_RIGHT: <span class="kw">if</span> (dx==<span class="nu">0</span>) { dx= SIZE; dy=<span class="nu">0</span>; } <span class="kw">break</span>;
+        }
+    }
+    <span class="kw">public void</span> <span class="fn">keyReleased</span>(KeyEvent e) {}
+    <span class="kw">public void</span> <span class="fn">keyTyped</span>(KeyEvent e) {}
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        JFrame f = <span class="kw">new</span> JFrame(<span class="st">"Snake Game"</span>);
+        f.<span class="fn">add</span>(<span class="kw">new</span> SnakeGame());
+        f.<span class="fn">pack</span>();
+        f.<span class="fn">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+        f.<span class="fn">setLocationRelativeTo</span>(<span class="kw">null</span>);
+        f.<span class="fn">setVisible</span>(<span class="kw">true</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Black 500×500 window opens.
+Yellow head + Green body snake moves right.
+Arrow keys control direction.
+Eat red food → snake grows, score increases.
+Hit wall or self → GAME OVER + score shown.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 15 — FLAPPY BIRD
+  ═══════════════════════════════════════════ -->
+  <div class="section" id="s15">
+    <div class="section-title"><span class="num">15</span> Project — Flappy Bird (Swing)</div>
+
+    <div class="note">
+      <strong>Flappy Bird Concepts:</strong>
+      Bird has gravity pulling it down constantly. Spacebar adds upward velocity.
+      Pipes move left at constant speed. If bird hits pipe or ground → game over.
+      Score = how many pipes passed. Uses <code>javax.swing.Timer</code> for animation loop.
+    </div>
+
+    <!-- Code 59 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 59 — Flappy Bird (Complete Swing)</span>
+        <span class="code-badge badge-proj">Project</span>
+      </div>
+<pre><span class="kw">import</span> javax.swing.*;
+<span class="kw">import</span> java.awt.*;
+<span class="kw">import</span> java.awt.event.*;
+<span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="cl">FlappyBird</span> <span class="kw">extends</span> <span class="cl">JPanel</span> <span class="kw">implements</span> <span class="cl">ActionListener</span>, <span class="cl">KeyListener</span> {
+    <span class="kw">static final int</span> W=500, H=600, GAP=<span class="nu">150</span>, PIPE_W=<span class="nu">60</span>;
+
+    <span class="cm">// Bird</span>
+    <span class="kw">int</span> birdX=<span class="nu">100</span>, birdY=<span class="nu">300</span>, birdVY=<span class="nu">0</span>;
+    <span class="kw">final int</span> GRAVITY=<span class="nu">1</span>, JUMP=-<span class="nu">12</span>, BIRD_SIZE=<span class="nu">30</span>;
+
+    <span class="cm">// Pipes: each has a top height</span>
+    LinkedList&lt;int[]&gt; pipes = <span class="kw">new</span> LinkedList&lt;&gt;(); <span class="cm">// [x, topH]</span>
+    <span class="kw">int</span> pipeSpeed=<span class="nu">4</span>, score=<span class="nu">0</span>;
+    <span class="kw">boolean</span> gameOver=<span class="kw">false</span>, started=<span class="kw">false</span>;
+    Timer timer;
+
+    <span class="fn">FlappyBird</span>() {
+        <span class="fn">setPreferredSize</span>(<span class="kw">new</span> Dimension(W,H));
+        <span class="fn">setFocusable</span>(<span class="kw">true</span>); <span class="fn">addKeyListener</span>(<span class="kw">this</span>);
+        <span class="fn">spawnPipe</span>();
+        timer = <span class="kw">new</span> Timer(<span class="nu">20</span>, <span class="kw">this</span>); <span class="cm">// ~50fps</span>
+        timer.<span class="fn">start</span>();
+    }
+
+    <span class="kw">void</span> <span class="fn">spawnPipe</span>() {
+        <span class="kw">int</span> topH = <span class="nu">80</span> + (<span class="kw">int</span>)(Math.<span class="fn">random</span>() * (H - GAP - <span class="nu">160</span>));
+        pipes.<span class="fn">add</span>(<span class="kw">new int</span>[]{W, topH});
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public void</span> <span class="fn">actionPerformed</span>(ActionEvent e) {
+        <span class="kw">if</span> (!started || gameOver) { <span class="fn">repaint</span>(); <span class="kw">return</span>; }
+
+        <span class="cm">// Physics</span>
+        birdVY += GRAVITY;
+        birdY  += birdVY;
+
+        <span class="cm">// Move pipes</span>
+        Iterator&lt;int[]&gt; it = pipes.<span class="fn">iterator</span>();
+        <span class="kw">while</span> (it.<span class="fn">hasNext</span>()) {
+            <span class="kw">int</span>[] p = it.<span class="fn">next</span>();
+            p[<span class="nu">0</span>] -= pipeSpeed;
+            <span class="kw">if</span> (p[<span class="nu">0</span>] + PIPE_W &lt; <span class="nu">0</span>) { it.<span class="fn">remove</span>(); score++; <span class="fn">spawnPipe</span>(); }
+
+            <span class="cm">// Collision with pipe</span>
+            <span class="kw">boolean</span> inX = birdX + BIRD_SIZE &gt; p[<span class="nu">0</span>] &amp;&amp; birdX &lt; p[<span class="nu">0</span>] + PIPE_W;
+            <span class="kw">boolean</span> inY = birdY &lt; p[<span class="nu">1</span>] || birdY + BIRD_SIZE &gt; p[<span class="nu">1</span>] + GAP;
+            <span class="kw">if</span> (inX &amp;&amp; inY) gameOver = <span class="kw">true</span>;
+        }
+
+        <span class="cm">// Hit ground or sky</span>
+        <span class="kw">if</span> (birdY &lt; <span class="nu">0</span> || birdY + BIRD_SIZE &gt;= H) gameOver = <span class="kw">true</span>;
+        <span class="fn">repaint</span>();
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">protected void</span> <span class="fn">paintComponent</span>(Graphics g) {
+        <span class="kw">super</span>.<span class="fn">paintComponent</span>(g);
+
+        <span class="cm">// Sky</span>
+        g.<span class="fn">setColor</span>(<span class="kw">new</span> Color(<span class="nu">80</span>,<span class="nu">180</span>,<span class="nu">230</span>));
+        g.<span class="fn">fillRect</span>(<span class="nu">0</span>,<span class="nu">0</span>,W,H);
+
+        <span class="cm">// Ground</span>
+        g.<span class="fn">setColor</span>(<span class="kw">new</span> Color(<span class="nu">100</span>,<span class="nu">200</span>,<span class="nu">80</span>));
+        g.<span class="fn">fillRect</span>(<span class="nu">0</span>, H-<span class="nu">20</span>, W, <span class="nu">20</span>);
+
+        <span class="cm">// Pipes</span>
+        g.<span class="fn">setColor</span>(<span class="kw">new</span> Color(<span class="nu">50</span>,<span class="nu">150</span>,<span class="nu">50</span>));
+        <span class="kw">for</span> (<span class="kw">int</span>[] p : pipes) {
+            g.<span class="fn">fillRect</span>(p[<span class="nu">0</span>], <span class="nu">0</span>, PIPE_W, p[<span class="nu">1</span>]);            <span class="cm">// top pipe</span>
+            g.<span class="fn">fillRect</span>(p[<span class="nu">0</span>], p[<span class="nu">1</span>]+GAP, PIPE_W, H-p[<span class="nu">1</span>]-GAP); <span class="cm">// bottom pipe</span>
+        }
+
+        <span class="cm">// Bird</span>
+        g.<span class="fn">setColor</span>(Color.YELLOW);
+        g.<span class="fn">fillOval</span>(birdX, birdY, BIRD_SIZE, BIRD_SIZE);
+        g.<span class="fn">setColor</span>(Color.ORANGE);
+        g.<span class="fn">fillOval</span>(birdX+<span class="nu">18</span>, birdY+<span class="nu">8</span>, <span class="nu">10</span>, <span class="nu">8</span>);  <span class="cm">// beak</span>
+
+        <span class="cm">// Score</span>
+        g.<span class="fn">setColor</span>(Color.WHITE);
+        g.<span class="fn">setFont</span>(<span class="kw">new</span> Font(<span class="st">"Arial"</span>, Font.BOLD, <span class="nu">28</span>));
+        g.<span class="fn">drawString</span>(<span class="st">"Score: "</span> + score, <span class="nu">10</span>, <span class="nu">40</span>);
+
+        <span class="kw">if</span> (!started) {
+            g.<span class="fn">setColor</span>(Color.WHITE);
+            g.<span class="fn">setFont</span>(<span class="kw">new</span> Font(<span class="st">"Arial"</span>, Font.BOLD, <span class="nu">22</span>));
+            g.<span class="fn">drawString</span>(<span class="st">"Press SPACE to start"</span>, W/<span class="nu">2</span>-<span class="nu">100</span>, H/<span class="nu">2</span>);
+        }
+        <span class="kw">if</span> (gameOver) {
+            g.<span class="fn">setColor</span>(Color.RED);
+            g.<span class="fn">setFont</span>(<span class="kw">new</span> Font(<span class="st">"Arial"</span>, Font.BOLD, <span class="nu">40</span>));
+            g.<span class="fn">drawString</span>(<span class="st">"GAME OVER"</span>, W/<span class="nu">2</span>-<span class="nu">110</span>, H/<span class="nu">2</span>);
+            g.<span class="fn">setFont</span>(<span class="kw">new</span> Font(<span class="st">"Arial"</span>, Font.PLAIN, <span class="nu">20</span>));
+            g.<span class="fn">drawString</span>(<span class="st">"Score: "</span>+score+<span class="st">"   SPACE=restart"</span>, W/<span class="nu">2</span>-<span class="nu">105</span>, H/<span class="nu">2</span>+<span class="nu">40</span>);
+        }
+    }
+
+    <span class="kw">public void</span> <span class="fn">keyPressed</span>(KeyEvent e) {
+        <span class="kw">if</span> (e.<span class="fn">getKeyCode</span>() == KeyEvent.VK_SPACE) {
+            <span class="kw">if</span> (gameOver) {   <span class="cm">// restart</span>
+                birdY=<span class="nu">300</span>; birdVY=<span class="nu">0</span>; score=<span class="nu">0</span>;
+                pipes.<span class="fn">clear</span>(); <span class="fn">spawnPipe</span>(); gameOver=<span class="kw">false</span>;
+            }
+            started = <span class="kw">true</span>;
+            birdVY  = JUMP;
+        }
+    }
+    <span class="kw">public void</span> <span class="fn">keyReleased</span>(KeyEvent e) {}
+    <span class="kw">public void</span> <span class="fn">keyTyped</span>(KeyEvent e) {}
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        JFrame f = <span class="kw">new</span> JFrame(<span class="st">"Flappy Bird"</span>);
+        f.<span class="fn">add</span>(<span class="kw">new</span> FlappyBird());
+        f.<span class="fn">pack</span>();
+        f.<span class="fn">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+        f.<span class="fn">setLocationRelativeTo</span>(<span class="kw">null</span>);
+        f.<span class="fn">setVisible</span>(<span class="kw">true</span>);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">500×600 window with sky background.
+"Press SPACE to start" shown.
+SPACE = flap bird upward (gravity pulls down).
+Green pipes move left.
+Score increases for each pipe passed.
+Hit pipe/ground → GAME OVER. SPACE to restart.
+Images: replace g.fillOval/fillRect with g.drawImage(yourImage, x, y, w, h, null)</div>
+      </div>
+    </div>
+
+    <!-- Code 60 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 60 — How to Add Images to Any Game</span>
+        <span class="code-badge badge-proj">Project</span>
+      </div>
+<pre><span class="kw">import</span> javax.swing.*;
+<span class="kw">import</span> java.awt.*;
+<span class="kw">import</span> java.awt.image.*;
+<span class="kw">import</span> javax.imageio.ImageIO;
+<span class="kw">import</span> java.io.*;
+
+<span class="kw">public class</span> <span class="cl">ImageLoader</span> <span class="kw">extends</span> <span class="cl">JPanel</span> {
+    BufferedImage birdImg, pipeImg, bgImg;
+
+    <span class="fn">ImageLoader</span>() {
+        <span class="kw">try</span> {
+            <span class="cm">// Load images from project folder</span>
+            bgImg   = ImageIO.<span class="fn">read</span>(<span class="kw">new</span> File(<span class="st">"background.png"</span>));
+            birdImg = ImageIO.<span class="fn">read</span>(<span class="kw">new</span> File(<span class="st">"bird.png"</span>));
+            pipeImg = ImageIO.<span class="fn">read</span>(<span class="kw">new</span> File(<span class="st">"pipe.png"</span>));
+        } <span class="kw">catch</span> (IOException e) {
+            System.out.<span class="fn">println</span>(<span class="st">"Image not found: "</span> + e.<span class="fn">getMessage</span>());
+        }
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">protected void</span> <span class="fn">paintComponent</span>(Graphics g) {
+        <span class="kw">super</span>.<span class="fn">paintComponent</span>(g);
+
+        <span class="cm">// Draw background (fills whole panel)</span>
+        <span class="kw">if</span> (bgImg != <span class="kw">null</span>)
+            g.<span class="fn">drawImage</span>(bgImg, <span class="nu">0</span>, <span class="nu">0</span>, <span class="fn">getWidth</span>(), <span class="fn">getHeight</span>(), <span class="kw">null</span>);
+
+        <span class="cm">// Draw bird at position (100,200) scaled to 40×40</span>
+        <span class="kw">if</span> (birdImg != <span class="kw">null</span>)
+            g.<span class="fn">drawImage</span>(birdImg, <span class="nu">100</span>, <span class="nu">200</span>, <span class="nu">40</span>, <span class="nu">40</span>, <span class="kw">null</span>);
+
+        <span class="cm">// Draw pipe at (300,0) for top pipe</span>
+        <span class="kw">if</span> (pipeImg != <span class="kw">null</span>) {
+            g.<span class="fn">drawImage</span>(pipeImg, <span class="nu">300</span>, <span class="nu">0</span>, <span class="nu">60</span>, <span class="nu">200</span>, <span class="kw">null</span>);
+
+            <span class="cm">// Flip pipe for bottom: use Graphics2D</span>
+            Graphics2D g2 = (Graphics2D) g;
+            g2.<span class="fn">drawImage</span>(pipeImg, <span class="nu">300</span>+<span class="nu">60</span>, <span class="nu">380</span>, -<span class="nu">60</span>, <span class="nu">200</span>, <span class="kw">null</span>); <span class="cm">// negative W = flip</span>
+        }
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) {
+        JFrame f = <span class="kw">new</span> JFrame(<span class="st">"Image Demo"</span>);
+        f.<span class="fn">add</span>(<span class="kw">new</span> ImageLoader());
+        f.<span class="fn">setSize</span>(<span class="nu">500</span>, <span class="nu">600</span>);
+        f.<span class="fn">setDefaultCloseOperation</span>(JFrame.EXIT_ON_CLOSE);
+        f.<span class="fn">setVisible</span>(<span class="kw">true</span>);
+    }
+}
+
+<span class="cm">/* To use in FlappyBird game, replace:
+   g.fillOval(birdX, birdY, BIRD_SIZE, BIRD_SIZE);
+   with:
+   g.drawImage(birdImg, birdX, birdY, BIRD_SIZE, BIRD_SIZE, null);
+
+   Add: BufferedImage birdImg;
+   In constructor: birdImg = ImageIO.read(new File("bird.png"));
+*/</span></pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Window shows your custom images loaded from files.
+Put bird.png / pipe.png / background.png in same folder as .java file.
+Use g.drawImage(img, x, y, width, height, null) anywhere in paintComponent.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BONUS CODES 61-65 -->
+  <div class="section">
+    <div class="section-title"><span class="num">+</span> Bonus Codes (61–65)</div>
+
+    <!-- Code 61 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 61 — Binary Search</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">public class</span> <span class="cl">BinarySearch</span> {
+    <span class="kw">static int</span> <span class="fn">search</span>(<span class="kw">int</span>[] arr, <span class="kw">int</span> target) {
+        <span class="kw">int</span> lo=<span class="nu">0</span>, hi=arr.length-<span class="nu">1</span>;
+        <span class="kw">while</span> (lo &lt;= hi) {
+            <span class="kw">int</span> mid = (lo+hi)/<span class="nu">2</span>;
+            <span class="kw">if</span> (arr[mid] == target) <span class="kw">return</span> mid;
+            <span class="kw">else if</span> (arr[mid] &lt; target) lo = mid+<span class="nu">1</span>;
+            <span class="kw">else</span> hi = mid-<span class="nu">1</span>;
+        }
+        <span class="kw">return</span> -<span class="nu">1</span>;
+    }
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) {
+        <span class="kw">int</span>[] arr = {<span class="nu">2</span>,<span class="nu">5</span>,<span class="nu">8</span>,<span class="nu">12</span>,<span class="nu">16</span>,<span class="nu">23</span>,<span class="nu">38</span>,<span class="nu">56</span>};
+        System.out.<span class="fn">println</span>(<span class="st">"Found 23 at index: "</span> + <span class="fn">search</span>(arr, <span class="nu">23</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"Found 99 at index: "</span> + <span class="fn">search</span>(arr, <span class="nu">99</span>));
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Found 23 at index: 5
+Found 99 at index: -1</div>
+      </div>
+    </div>
+
+    <!-- Code 62 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 62 — Bubble Sort</span>
+        <span class="code-badge badge-basic">Basic</span>
+      </div>
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="cl">BubbleSort</span> {
+    <span class="kw">static void</span> <span class="fn">sort</span>(<span class="kw">int</span>[] arr) {
+        <span class="kw">int</span> n = arr.length;
+        <span class="kw">for</span> (<span class="kw">int</span> i=<span class="nu">0</span>; i&lt;n-<span class="nu">1</span>; i++)
+            <span class="kw">for</span> (<span class="kw">int</span> j=<span class="nu">0</span>; j&lt;n-i-<span class="nu">1</span>; j++)
+                <span class="kw">if</span> (arr[j] &gt; arr[j+<span class="nu">1</span>]) {
+                    <span class="kw">int</span> t=arr[j]; arr[j]=arr[j+<span class="nu">1</span>]; arr[j+<span class="nu">1</span>]=t;
+                }
+    }
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] a) {
+        <span class="kw">int</span>[] arr = {<span class="nu">64</span>,<span class="nu">34</span>,<span class="nu">25</span>,<span class="nu">12</span>,<span class="nu">22</span>,<span class="nu">11</span>,<span class="nu">90</span>};
+        System.out.<span class="fn">println</span>(<span class="st">"Before: "</span> + Arrays.<span class="fn">toString</span>(arr));
+        <span class="fn">sort</span>(arr);
+        System.out.<span class="fn">println</span>(<span class="st">"After:  "</span> + Arrays.<span class="fn">toString</span>(arr));
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Before: [64, 34, 25, 12, 22, 11, 90]
+After:  [11, 12, 22, 25, 34, 64, 90]</div>
+      </div>
+    </div>
+
+    <!-- Code 63 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 63 — Streams API (Java 8+)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.util.*;
+<span class="kw">import</span> java.util.stream.*;
+
+<span class="kw">public class</span> <span class="cl">StreamsDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        List&lt;Integer&gt; nums = Arrays.<span class="fn">asList</span>(<span class="nu">1</span>,<span class="nu">2</span>,<span class="nu">3</span>,<span class="nu">4</span>,<span class="nu">5</span>,<span class="nu">6</span>,<span class="nu">7</span>,<span class="nu">8</span>,<span class="nu">9</span>,<span class="nu">10</span>);
+
+        <span class="cm">// filter + map + collect</span>
+        List&lt;Integer&gt; evens = nums.<span class="fn">stream</span>()
+            .<span class="fn">filter</span>(n -> n % <span class="nu">2</span> == <span class="nu">0</span>)
+            .<span class="fn">map</span>(n -> n * n)
+            .<span class="fn">collect</span>(Collectors.<span class="fn">toList</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"Even squares: "</span> + evens);
+
+        <span class="cm">// sum</span>
+        <span class="kw">int</span> sum = nums.<span class="fn">stream</span>().<span class="fn">mapToInt</span>(Integer::intValue).<span class="fn">sum</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Sum: "</span> + sum);
+
+        <span class="cm">// sorted + distinct</span>
+        List&lt;Integer&gt; data = Arrays.<span class="fn">asList</span>(<span class="nu">5</span>,<span class="nu">3</span>,<span class="nu">3</span>,<span class="nu">1</span>,<span class="nu">9</span>,<span class="nu">1</span>);
+        data.<span class="fn">stream</span>().<span class="fn">distinct</span>().<span class="fn">sorted</span>().<span class="fn">forEach</span>(System.out::print);
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Even squares: [4, 16, 36, 64, 100]
+Sum: 55
+1 3 5 9</div>
+      </div>
+    </div>
+
+    <!-- Code 64 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 64 — Optional (null-safe)</span>
+        <span class="code-badge badge-inter">Intermediate</span>
+      </div>
+<pre><span class="kw">import</span> java.util.Optional;
+
+<span class="kw">public class</span> <span class="cl">OptionalDemo</span> {
+    <span class="kw">static</span> Optional&lt;String&gt; <span class="fn">findName</span>(<span class="kw">boolean</span> found) {
+        <span class="kw">return</span> found ? Optional.<span class="fn">of</span>(<span class="st">"Ravi"</span>) : Optional.<span class="fn">empty</span>();
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Optional&lt;String&gt; name = <span class="fn">findName</span>(<span class="kw">true</span>);
+        name.<span class="fn">ifPresent</span>(n -> System.out.<span class="fn">println</span>(<span class="st">"Found: "</span> + n));
+
+        Optional&lt;String&gt; empty = <span class="fn">findName</span>(<span class="kw">false</span>);
+        System.out.<span class="fn">println</span>(empty.<span class="fn">orElse</span>(<span class="st">"Default Name"</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"Is empty: "</span> + empty.<span class="fn">isEmpty</span>());
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Found: Ravi
+Default Name
+Is empty: true</div>
+      </div>
+    </div>
+
+    <!-- Code 65 -->
+    <div class="code-card">
+      <div class="code-header">
+        <span class="code-title">Code 65 — Design Pattern: Singleton</span>
+        <span class="code-badge badge-adv">Advanced</span>
+      </div>
+<pre><span class="cm">// Singleton: only ONE instance of the class can ever exist</span>
+<span class="kw">class</span> <span class="cl">Config</span> {
+    <span class="kw">private static</span> Config instance;  <span class="cm">// the one instance</span>
+    String theme = <span class="st">"dark"</span>;
+    <span class="kw">int</span> fontSize = <span class="nu">14</span>;
+
+    <span class="kw">private</span> <span class="fn">Config</span>() {}  <span class="cm">// private: no new Config() from outside</span>
+
+    <span class="kw">public static</span> Config <span class="fn">getInstance</span>() {
+        <span class="kw">if</span> (instance == <span class="kw">null</span>) instance = <span class="kw">new</span> Config();
+        <span class="kw">return</span> instance;
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">SingletonDemo</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Config c1 = Config.<span class="fn">getInstance</span>();
+        Config c2 = Config.<span class="fn">getInstance</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"Same? "</span> + (c1 == c2));     <span class="cm">// true</span>
+        System.out.<span class="fn">println</span>(<span class="st">"Theme: "</span> + c1.theme);
+        c1.theme = <span class="st">"light"</span>;
+        System.out.<span class="fn">println</span>(<span class="st">"c2 theme: "</span> + c2.theme);   <span class="cm">// light (same object)</span>
+    }
+}</pre>
+      <div class="output-box">
+        <div class="output-label">▶ Output</div>
+        <div class="output-text">Same? true
+Theme: dark
+c2 theme: light</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="margin-top:60px; padding:24px; background:var(--surface2); border-radius:12px; text-align:center; border:1px solid var(--border);">
+    <div style="font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:800; color:var(--accent);">Java Notes — 65 Codes ✓</div>
+    <div style="color:var(--dim); font-size:.85rem; margin-top:6px;">
+      Basics · Control · Loops · Strings · Collections · Exceptions · Threads · AWT · Swing · JavaFX · JDBC · Sockets · Files · Snake · Flappy Bird
+    </div>
+    <div style="color:var(--dim); font-size:.75rem; margin-top:8px;">Print this page (Ctrl+P) → Save as PDF</div>
+  </div>
+
+</main>
+</body>
+</html>
